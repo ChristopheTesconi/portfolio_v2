@@ -135,37 +135,13 @@ export default function LegalNotice() {
         }
       : {};
 
-  const legalSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: t.title,
-    description:
-      currentLocale === "fr"
-        ? "Mentions légales de Christophe Tesconi, développeur web fullstack freelance - SIRET, coordonnées, hébergement et informations légales"
-        : "Legal notice of Christophe Tesconi, freelance fullstack web developer - SIRET, contact details, hosting and legal information",
-    url: `https://christophetesconidev.com/${currentLocale}/${
-      currentLocale === "fr" ? "mentions-legales" : "legal-notice"
-    }`,
-    inLanguage: currentLocale === "fr" ? "fr-FR" : "en-US",
-    publisher: {
-      "@type": "Person",
-      name: "Christophe Tesconi",
-      email: "contact@christophetesconidev.com",
-      telephone: "+33786599327",
-    },
-  };
-
   const sections = [
     {
       content: (
-        <section
-          className={styles.section}
-          itemScope
-          itemType="https://schema.org/Organization"
-        >
+        <section className={styles.section}>
           <h2>{t.owner}</h2>
           <p>
-            <strong itemProp="name">{t.companyName}</strong>
+            <strong>{t.companyName}</strong>
           </p>
           <p>
             <strong>{t.ownerName}</strong>
@@ -175,19 +151,16 @@ export default function LegalNotice() {
           </p>
           <p>
             <strong>{t.siret} :</strong>{" "}
-            <span itemProp="taxID">{t.siretValue}</span>
+            <span>{t.siretValue}</span>
           </p>
           <address
             style={{ whiteSpace: "pre-line" }}
-            itemProp="address"
-            itemScope
-            itemType="https://schema.org/PostalAddress"
           >
-            <span itemProp="streetAddress">68 rue de Meyrin</span>
+            <span>68 rue de Meyrin</span>
             {"\n"}
-            <span itemProp="postalCode">01210</span>{" "}
-            <span itemProp="addressLocality">Ferney-Voltaire</span>,{" "}
-            <span itemProp="addressCountry">France</span>
+            <span>01210</span>{" "}
+            <span>Ferney-Voltaire</span>,{" "}
+            <span>France</span>
           </address>
         </section>
       ),
@@ -198,7 +171,7 @@ export default function LegalNotice() {
           <h2>{t.contact}</h2>
           <p>
             📧 {t.email}:{" "}
-            <a href="mailto:" itemProp="email">
+            <a href="mailto:contact@christophetesconidev.com">
               contact@christophetesconidev.com
             </a>
           </p>
@@ -208,7 +181,6 @@ export default function LegalNotice() {
               href="https://wa.me/33786599327"
               target="_blank"
               rel="noopener noreferrer"
-              itemProp="telephone"
             >
               +33 7 86 59 93 27
             </a>
@@ -216,10 +188,9 @@ export default function LegalNotice() {
           <p>
             🌐 {t.website}:{" "}
             <a
-              href="https://christophetesconidev.com"
+              href="https://www.christophetesconidev.com"
               target="_blank"
               rel="noopener noreferrer"
-              itemProp="url"
             >
               christophetesconidev.com
             </a>
@@ -284,22 +255,11 @@ export default function LegalNotice() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(legalSchema) }}
-      />
-
-      <main
-        id="legal"
-        className={styles.legal}
-        itemScope
-        itemType="https://schema.org/WebPage"
-      >
+      <div id="legal" className={styles.legal}>
         <div className={styles.container}>
           <motion.h1
             key={shouldAnimate ? "h1-a" : "h1-s"}
             className={styles.title}
-            itemProp="name"
             {...fadeUp(0)}
           >
             {t.title}
@@ -324,7 +284,7 @@ export default function LegalNotice() {
             </p>
           </motion.footer>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -130,74 +130,16 @@ export default function Contact() {
       }
     : {};
 
-  const contactSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: t.contact.title,
-    description: t.contact.subtitle,
-    url: "https://christophetesconidev.com#contact",
-    mainEntity: {
-      "@type": "Person",
-      name: "Christophe Tesconi",
-      jobTitle:
-        currentLocale === "fr"
-          ? "Développeur Web Fullstack Freelance"
-          : "Freelance Fullstack Web Developer",
-      email: "contact@christophetesconidev.com",
-      telephone: `+${whatsappNumber}`,
-      url: "https://christophetesconidev.com",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "68 rue de Meyrin",
-        addressLocality: "Ferney-Voltaire",
-        postalCode: "01210",
-        addressCountry: "FR",
-      },
-      areaServed: [
-        {
-          "@type": "Country",
-          name: "Switzerland",
-        },
-      ],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: `+${whatsappNumber}`,
-        email: "contact@christophetesconidev.com",
-        contactType: "Customer Service",
-        availableLanguage: ["fr", "en"],
-        areaServed: "CH",
-        hoursAvailable: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "09:00",
-            closes: "18:00",
-          },
-        ],
-      },
-    },
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
-      />
-
-      <section
-        id="contact"
-        className={styles.contact}
-        itemScope
-        itemType="https://schema.org/ContactPage"
-      >
+      <section id="contact" className={styles.contact}>
         <motion.div
           key={shouldAnimate ? "header-a" : "header-s"}
           className={styles.header}
           {...fadeUp(0)}
         >
-          <h2 itemProp="name">{t.contact.title}</h2>
-          <p className={styles.subtitle} itemProp="description">
+          <h2>{t.contact.title}</h2>
+          <p className={styles.subtitle}>
             {t.contact.subtitle}
           </p>
         </motion.div>
@@ -208,13 +150,7 @@ export default function Contact() {
             className={styles.formContainer}
             {...fadeFromLeft}
           >
-            <form
-              onSubmit={handleSubmit}
-              className={styles.form}
-              itemProp="potentialAction"
-              itemScope
-              itemType="https://schema.org/CommunicateAction"
-            >
+            <form onSubmit={handleSubmit} className={styles.form}>
               <input
                 type="text"
                 name="website"
@@ -309,7 +245,6 @@ export default function Contact() {
               rel="noopener noreferrer"
               className={styles.altCard}
               aria-label={t.contact.alternatives.whatsapp.cta}
-              itemProp="url"
             >
               <div className={styles.altIcon}></div>
               <div className={styles.altContent}>
@@ -330,7 +265,6 @@ export default function Contact() {
               href="mailto:contact@christophetesconidev.com"
               className={styles.altCard}
               aria-label={t.contact.alternatives.email.cta}
-              itemProp="email"
             >
               <div className={styles.altIcon}></div>
               <div className={styles.altContent}>

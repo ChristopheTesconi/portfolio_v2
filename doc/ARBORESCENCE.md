@@ -18,14 +18,14 @@ Constats faits uniquement sur la base de `package.json`, `tsconfig.json`, `eslin
 | Gestionnaire de paquets | `package-lock.json` présent → npm. Aucun `pnpm-lock.yaml` / `yarn.lock` détecté. |
 | Node | `v22.19.0` détecté dans l'environnement d'exécution local (aucun `.nvmrc` / champ `engines` dans `package.json` ne fixe de version) |
 | Styling | Mix de deux approches : (1) Bootstrap 5 via `bootswatch` (thème "lux", `bootswatch/dist/lux/bootstrap.min.css` importé dans `app/[locale]/layout.tsx`) + `react-bootstrap` pour certains composants (`Navbar`, `Dropdown`, `Nav`, `Container`) ; (2) CSS Modules (`*.module.css`) colocalisés par composant pour le style spécifique de chaque section. `app/globals.css` (68 lignes) pour les styles globaux. |
-| Icônes | `bootstrap-icons` (classes `bi bi-*`, chargées aussi via un `<link>` CDN jsDelivr dans `app/layout.tsx`) et `react-icons` (import `react-icons/fa`, ex. `FaGlobe`, `FaWhatsapp`) |
+| Icônes | `bootstrap-icons` (classes `bi bi-*`, importées localement via `@import` dans `app/globals.css`) et `react-icons` (import `react-icons/fa`, ex. `FaGlobe`, `FaWhatsapp`) |
 | Animations | `motion` (`^12.38.0`, package "Motion for React", importé via `motion/react`) |
 | i18n (déclaré) | `next-intl` `^4.5.5` est présent dans `package.json` |
 | i18n (réellement utilisé) | **`next-intl` n'est importé nulle part dans le code source** (recherche exhaustive sans résultat). L'i18n effective est un système fait main : détection de locale via `middleware.ts` (redirection d'URL `/fr` ou `/en`), puis lecture de dictionnaires JSON statiques via `lib/i18n.ts` (`getDictionary`, `getProjectsData`). La locale courante est déduite à l'exécution en parsant `usePathname().split("/")[1]` dans chaque composant client, pas via un contexte React partagé. |
 | Emailing | `nodemailer` `^8.0.5` utilisé dans `app/api/contact/route.ts` (SMTP). `resend` `^6.5.2` est déclaré en dépendance mais **aucun import de `resend` trouvé dans le code** — dépendance déclarée mais non utilisée, ou remplacée par `nodemailer` sans nettoyage du `package.json`. |
 | Lint | ESLint 9, config plate (`eslint.config.mjs`) basée sur `eslint-config-next` (`core-web-vitals` + `typescript`) |
 | Alias d'import | `@/*` → racine du projet (`tsconfig.json`, `paths`) |
-| SEO structuré | JSON-LD (schema.org) injecté en inline (`<script type="application/ld+json">`) dans plusieurs composants (voir section 6) |
+| SEO structuré | Un seul graphe JSON-LD (WebSite + Person + ProfessionalService) généré dans `app/[locale]/layout.tsx`. Constantes SEO centralisées dans `lib/site.ts` (domaine www, langues, chemins localisés, hreflang). Textes SEO (title, description) dans la clé `seo` de `locales/*.json`. |
 
 ---
 
@@ -84,21 +84,21 @@ Convention de lecture : "Consomme" liste uniquement les hooks personnalisés, fi
 | `components/sections/Home/Home.tsx` | Section hero : titre-phrase animé mot par mot (mots en blanc via `titleHighlight.ts`), signature à effet machine à écrire, CTA vers le contact. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Home.module.css`, composants `TypingText`, `titleHighlight.ts` |
 | `components/sections/Home/titleHighlight.ts` | Fonction pure `getHighlightRange(words, highlight)` : renvoie la plage `{ start, end }` des mots à mettre en blanc dans le titre, ou `null`. | aucune |
 | `components/sections/Animations/TypingText.tsx` | Effet visuel de frappe de la signature caractère par caractère, boucle et curseur clignotant (texte complet réservé par un `span` invisible). | `Home.module.css` (réutilise le module CSS du composant parent `Home`, n'a pas de module CSS propre) |
-| `components/sections/Services/Services.tsx` | Liste des services proposés sous forme d'accordéon, injecte un schema.org `ItemList`. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Services.module.css`, composant `ServiceCard` |
+| `components/sections/Services/Services.tsx` | Liste des services proposés sous forme d'accordéon. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Services.module.css`, composant `ServiceCard` |
 | `components/sections/Services/ServiceCard/ServiceCard.tsx` | Carte accordéon d'un service unique (ouverture/fermeture par hauteur max animée en JS). | `ServiceCard.module.css` |
-| `components/sections/Projects/Projects.tsx` | Grille de projets du portfolio sous forme d'accordéon, injecte un schema.org `ItemList` (WebApplication). | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getProjectsTitle`), `projectsData.ts` (`getProjects`), `Projects.module.css`, composant `ProjectCard` |
+| `components/sections/Projects/Projects.tsx` | Grille de projets du portfolio sous forme d'accordéon. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getProjectsTitle`), `projectsData.ts` (`getProjects`), `Projects.module.css`, composant `ProjectCard` |
 | `components/sections/Projects/ProjectCard/ProjectCard.tsx` | Carte accordéon d'un projet (image, description, liens live/GitHub ou badge "en développement"). | `projectsData.ts` (type `Project`), `lib/i18n.ts` (type `Locale`), `ProjectCard.module.css` |
 | `components/sections/Projects/projectsData.ts` | Adaptateur qui transforme les données JSON de `locales/projects/*.json` en objets typés `Project`. | `lib/i18n.ts` (`getProjectsData`, type `Locale`) |
 | `components/sections/About/About.tsx` | Section "Pourquoi moi" (`id` `apropos` conservé, première carte ouverte au chargement) : photo + liste de cartes accordéon générées depuis le dictionnaire de traduction. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `About.module.css`, composant `AboutCard` |
 | `components/sections/About/AboutCard/AboutCard.tsx` | Carte accordéon d'une sous-section "Pourquoi moi" (même mécanique d'ouverture que `ServiceCard`/`ProjectCard`). | `AboutCard.module.css` |
-| `components/sections/Pricing/Pricing.tsx` | Grille de forfaits tarifaires + carte de maintenance optionnelle, injecte un schema.org `OfferCatalog`. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Pricing.module.css`, composant `PricingCard` |
+| `components/sections/Pricing/Pricing.tsx` | Grille de forfaits tarifaires + carte de maintenance optionnelle. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Pricing.module.css`, composant `PricingCard` |
 | `components/sections/Pricing/Pricingcard/PricingCard.tsx` | Carte d'un forfait tarifaire unique (nom, prix, features), pas d'accordéon contrairement aux autres cartes du repo. | `PricingCard.module.css` |
 | `components/sections/Faq/Faq.tsx` | Section FAQ : liste de cartes accordéon (première ouverte) générées depuis `faq.items`, puis bouton vers le contact ; pas de données structurées. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Faq.module.css`, `faq.types.ts`, composant `FaqCard` |
 | `components/sections/Faq/FaqCard/FaqCard.tsx` | Carte accordéon d'une question/réponse (même mécanique d'ouverture que `AboutCard`). | `FaqCard.module.css`, `faq.types.ts` |
 | `components/sections/Faq/faq.types.ts` | Interface `FaqItem { question, answer }`. | aucune |
 | `components/sections/Testimonials/Testimonials.tsx` | Section témoignages clients ; **les données des témoignages sont codées en dur dans le composant** (tableau `testimonials`), pas dans un fichier JSON de `locales/`, contrairement aux autres sections. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`, uniquement pour les libellés `title`/`subtitle`/`platformLabel`), `Testimonials.module.css`, composant `TestimonialCard` |
 | `components/sections/Testimonials/TestimonialCard/TestimonialCard.tsx` | Affiche un témoignage individuel (étoiles, texte, auteur, date localisée). | `../Testimonials.module.css` (n'a pas de module CSS propre, importe celui du dossier parent) |
-| `components/sections/Contact/Contact.tsx` | Formulaire de contact (avec honeypot anti-spam) + cartes WhatsApp/e-mail, injecte un schema.org `ContactPage`. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Contact.module.css`, route API `/api/contact` (fetch côté client) |
+| `components/sections/Contact/Contact.tsx` | Formulaire de contact (avec honeypot anti-spam) + cartes WhatsApp/e-mail. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Contact.module.css`, route API `/api/contact` (fetch côté client) |
 | `components/sections/LegalNotice/LegalNotice.tsx` | Contenu de la page mentions légales/legal notice ; **définit son propre dictionnaire de traduction en dur dans le composant** (objet `content: Record<Locale, ContentTranslation>`), sans passer par `locales/*.json` ni `lib/i18n.ts`. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `LegalNotice.module.css` |
 | `components/shared/LinkedText/LinkedText.tsx` | Affiche un texte en rendant cliquable chaque nom de projet qui a un site en ligne (nouvel onglet) ; utilisé par `ServiceCard` et `AboutCard`. | `lib/projectLinks.ts`, `lib/i18n.ts` (type `Locale`), `LinkedText.module.css` |
 | `lib/projectLinks.ts` | `getProjectLinks(locale)` : nom (début du titre, avant " – ") et `liveUrl` des projets en ligne, lus dans `locales/projects/*.json` ; `splitByProjectNames(text, links)` : découpe un texte autour de ces noms. | `lib/i18n.ts` (`getProjectsData`) |
@@ -111,15 +111,16 @@ Convention de lecture : "Consomme" liste uniquement les hooks personnalisés, fi
 
 ```
 app/
-├── layout.tsx                        Root layout global (html/body, favicon, manifest, meta theme-color, <link> CDN bootstrap-icons). Locale HTML fixée à "fr" en dur (lang="fr").
+├── layout.tsx                        Root layout minimal : importe globals.css et renvoie children (html/body rendus par [locale]/layout.tsx)
+├── not-found.tsx                     404 globale (rend ses propres html/body, noindex)
 ├── globals.css                       Styles CSS globaux
-├── robots.ts                         Génère /robots.txt (MetadataRoute.Robots) — autorise "/", bloque "/api/" et "/_next/"
-├── sitemap.ts                        Génère /sitemap.xml (MetadataRoute.Sitemap) — routes en dur : /fr, /en, /fr/mentions-legales, /en/legal-notice
+├── robots.ts                         Génère /robots.txt (MetadataRoute.Robots) — autorise "/", bloque "/api/" (et non plus "/_next/", nécessaire au rendu par Google)
+├── sitemap.ts                        Génère /sitemap.xml (MetadataRoute.Sitemap) — URLs www construites depuis `lib/site.ts` : /fr, /en, /fr/mentions-legales, /en/legal-notice
 ├── api/
 │   └── contact/
 │       └── route.ts                  POST /api/contact — envoi d'e-mail via nodemailer/SMTP, validation minimale (champs requis), pas de rate limiting visible
 └── [locale]/
-    ├── layout.tsx                    Layout de section locale : injecte Navbar + Footer, generateMetadata dynamique par locale (fr/en), 2 blocs JSON-LD (Person, WebSite)
+    ├── layout.tsx                    Layout racine effectif : <html lang={locale}>, Navbar + Footer, generateMetadata (canonical, hreflang, Open Graph, icônes), generateStaticParams + dynamicParams=false (seules /fr et /en existent, pages SSG), 1 graphe JSON-LD
     ├── page.tsx                      Page d'accueil (route /[locale]) — assemble les 8 sections dans l'ordre : Home, Services, Projects, About (« Pourquoi moi »), Pricing, Faq, Testimonials, Contact
     ├── legal-notice/
     │   └── page.tsx                  Route /en/legal-notice (et /fr/legal-notice) — rend <LegalNotice/>, metadata statique en anglais
@@ -145,7 +146,7 @@ Remarque factuelle : `legal-notice` et `mentions-legales` sont deux dossiers de 
 
 ### Layouts
 
-Deux niveaux de layout imbriqués : `app/layout.tsx` (racine, HTML/body/tags globaux) → `app/[locale]/layout.tsx` (Navbar + Footer + métadonnées SEO dynamiques + JSON-LD Person/WebSite).
+Deux niveaux de layout imbriqués : `app/layout.tsx` (racine minimale, globals.css) → `app/[locale]/layout.tsx` (html/body avec lang, Navbar + Footer, métadonnées SEO, JSON-LD unique).
 
 ---
 
@@ -185,7 +186,7 @@ Deux niveaux de layout imbriqués : `app/layout.tsx` (racine, HTML/body/tags glo
 - **Pattern accordéon** (état `openIndex`/`isOpen`, `useRef` + `useEffect` qui fixe `el.style.maxHeight` manuellement) réimplémenté séparément et à l'identique dans `ServiceCard.tsx`, `ProjectCard.tsx`, `AboutCard.tsx` et `FaqCard.tsx`, sans hook ni composant partagé.
 - **Interface `Service { title, icon, description }`** redéfinie séparément (mais identiquement) dans `Services.tsx` et `ServiceCard.tsx` plutôt qu'exportée d'un seul endroit.
 - **Interface `Package`** (forfait tarifaire) redéfinie séparément dans `Pricing.tsx` et `PricingCard.tsx`.
-- **Blocs JSON-LD schema.org** : chaque section (`Home`, `Services`, `Projects`, `Pricing`, `Contact`, `LegalNotice`, `app/[locale]/layout.tsx`) construit indépendamment son propre objet schema.org avec des champs `areaServed`/`address`/coordonnées de contact répétés (adresse postale, numéro de téléphone, e-mail) copiés-collés à l'identique dans au moins 5 fichiers.
+- **Données structurées** : centralisées dans `app/[locale]/layout.tsx` (un seul graphe) ; les composants n'injectent plus de JSON-LD ni de microdonnées.
 - **Mécanisme `shouldAnimate = isMounted && !reducedMotion` + fonctions `fadeUp`/`fadeFromLeft`/`fadeFromRight`** : le même triplet de valeurs d'easing/durée/translation (`lib/animations.ts`) et la même forme de fonction `fadeUp(delay)` sont réécrits localement dans chaque section (`Home`, `Services`, `Projects`, `About`, `Pricing`, `Testimonials`, `Contact`, `LegalNotice`) plutôt que factorisés en un hook ou composant wrapper commun.
 - **`public/og-image.jpg`** et **`public/og-image copie.jpg`** : deux fichiers de taille identique (52757 octets), probable copie de sauvegarde laissée dans les assets publics.
 - **Dépendance `resend`** déclarée dans `package.json` sans aucun import dans le code (l'envoi d'e-mail réel passe par `nodemailer`).

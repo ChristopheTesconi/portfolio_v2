@@ -62,51 +62,11 @@ export default function Services() {
         }
       : {};
 
-  const servicesSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: t.services.title,
-    description:
-      currentLocale === "fr"
-        ? "Services de développement web fullstack pour PME suisses : automatisation, sites multilingues et applications métier"
-        : "Fullstack web development services for Swiss SMEs: automation, multilingual websites and business applications",
-    itemListElement: t.services.services.map(
-      (service: Service, index: number) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "Service",
-          name: service.title,
-          description: service.description.join(". "),
-          provider: {
-            "@type": "Person",
-            name: "Christophe Tesconi",
-          },
-          areaServed: [
-            { "@type": "Country", name: "Switzerland" },
-            { "@type": "Country", name: "France" },
-          ],
-        },
-      }),
-    ),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
-      />
-
-      <section
-        id="services"
-        className={styles.services}
-        itemScope
-        itemType="https://schema.org/ItemList"
-      >
+      <section id="services" className={styles.services}>
         <motion.h2
           key={shouldAnimate ? "h2-a" : "h2-s"}
-          itemProp="name"
           {...fadeUp(0)}
         >
           {t.services.title}

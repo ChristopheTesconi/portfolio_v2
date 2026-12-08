@@ -48,66 +48,11 @@ export default function Projects() {
         }
       : {};
 
-  const projectsSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: projectsTitle,
-    description:
-      currentLocale === "fr"
-        ? "Portfolio de projets web réalisés par Christophe Tesconi, développeur fullstack freelance spécialisé en React, Next.js et Symfony"
-        : "Web projects portfolio by Christophe Tesconi, freelance fullstack developer specialized in React, Next.js and Symfony",
-    itemListElement: projects.map((project, index) => {
-      const projectUrl =
-        project.liveUrl || project.github || "https://christophetesconidev.com";
-
-      return {
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "WebApplication",
-          name: project.titre,
-          description: project.description.join(". "),
-          url: projectUrl,
-          image: `https://christophetesconidev.com${project.image}`,
-          applicationCategory: "WebApplication",
-          operatingSystem: "Any",
-          keywords: project.keywords?.join(", "),
-          author: {
-            "@type": "Person",
-            name: "Christophe Tesconi",
-            jobTitle:
-              currentLocale === "fr"
-                ? "Développeur Web Fullstack"
-                : "Fullstack Web Developer",
-          },
-          programmingLanguage: ["JavaScript", "TypeScript", "PHP"],
-          ...(project.liveUrl && {
-            potentialAction: {
-              "@type": "ViewAction",
-              target: project.liveUrl,
-            },
-          }),
-        },
-      };
-    }),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }}
-      />
-
-      <section
-        id="mesprojets"
-        className={styles.projects}
-        itemScope
-        itemType="https://schema.org/ItemList"
-      >
+      <section id="mesprojets" className={styles.projects}>
         <motion.h2
           key={shouldAnimate ? "h2-a" : "h2-s"}
-          itemProp="name"
           {...fadeUp(0)}
         >
           {projectsTitle}

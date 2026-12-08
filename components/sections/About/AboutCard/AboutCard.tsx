@@ -34,11 +34,7 @@ export default function AboutCard({
   }, [isOpen]);
 
   return (
-    <article
-      className={styles.card}
-      itemScope
-      itemType="https://schema.org/Article"
-    >
+    <article className={styles.card}>
       <header className={styles.cardHeader} onClick={onToggle}>
         <button
           className={styles.toggleBtn}
@@ -51,13 +47,13 @@ export default function AboutCard({
         >
           <span className={styles.toggleIcon}>{isOpen ? "−" : "+"}</span>
         </button>
-        <h3 className={styles.cardTitle} itemProp="headline">
+        <h3 className={styles.cardTitle}>
           {section.title}
         </h3>
       </header>
 
       <div className={styles.cardContent} ref={contentRef}>
-        <div className={styles.contentInner} itemProp="articleBody">
+        <div className={styles.contentInner}>
           {section.content.map((paragraph, i) => (
             <p key={i} className={styles.paragraph}>
               <LinkedText text={paragraph} />

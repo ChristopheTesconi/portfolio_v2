@@ -1,42 +1,35 @@
 import { MetadataRoute } from "next";
+import { SITE_URL, LEGAL_PATHS } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://christophetesconidev.com";
   const lastModified = new Date();
 
-  const routes: MetadataRoute.Sitemap = [];
-
-  // Pages d'accueil FR/EN
-  routes.push(
+  return [
+    // Pages d'accueil FR/EN
     {
-      url: `${baseUrl}/fr`,
+      url: `${SITE_URL}/fr`,
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/en`,
+      url: `${SITE_URL}/en`,
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
-    }
-  );
-
-  // Mentions légales
-  routes.push(
+    },
+    // Mentions légales
     {
-      url: `${baseUrl}/fr/mentions-legales`,
+      url: `${SITE_URL}/fr${LEGAL_PATHS.fr}`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/en/legal-notice`,
+      url: `${SITE_URL}/en${LEGAL_PATHS.en}`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.3,
-    }
-  );
-
-  return routes;
+    },
+  ];
 }

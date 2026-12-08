@@ -41,87 +41,6 @@ export default function Home() {
     }
   }, [currentLocale]);
 
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType:
-      currentLocale === "fr"
-        ? "Développement Web Fullstack"
-        : "Fullstack Web Development",
-    provider: {
-      "@type": "Person",
-      name: "Christophe Tesconi",
-      url: "https://christophetesconidev.com",
-    },
-    areaServed: [
-      { "@type": "Country", name: "Switzerland" },
-      { "@type": "Country", name: "France" },
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name:
-        currentLocale === "fr"
-          ? "Services de Développement Web"
-          : "Web Development Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name:
-              currentLocale === "fr"
-                ? "Développement Frontend React & Next.js"
-                : "React & Next.js Frontend Development",
-            description:
-              currentLocale === "fr"
-                ? "Création d'interfaces web modernes et performantes avec React, Next.js et TypeScript"
-                : "Building modern, high-performance web interfaces with React, Next.js and TypeScript",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name:
-              currentLocale === "fr"
-                ? "Développement Backend Symfony & PHP"
-                : "Symfony & PHP Backend Development",
-            description:
-              currentLocale === "fr"
-                ? "Applications web robustes avec Symfony, API REST et bases de données"
-                : "Robust web applications with Symfony, REST APIs and databases",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name:
-              currentLocale === "fr"
-                ? "Sites web multilingues"
-                : "Multilingual websites",
-            description:
-              currentLocale === "fr"
-                ? "Sites internet professionnels en plusieurs langues pour toucher un public international"
-                : "Professional multilingual websites to reach international audiences",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name:
-              currentLocale === "fr" ? "Optimisation SEO" : "SEO Optimization",
-            description:
-              currentLocale === "fr"
-                ? "Référencement naturel, performances web et optimisation pour moteurs de recherche"
-                : "Organic SEO, web performance and search engine optimization",
-          },
-        },
-      ],
-    },
-  };
-
   const fadeUp = (delay: number) =>
     shouldAnimate
       ? {
@@ -144,26 +63,7 @@ export default function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-
-      <section
-        id="home"
-        className={styles.freelance}
-        itemScope
-        itemType="https://schema.org/Person"
-      >
-        <meta itemProp="name" content="Christophe Tesconi" />
-        <meta
-          itemProp="jobTitle"
-          content={
-            currentLocale === "fr"
-              ? "Développeur web freelance"
-              : "Freelance web developer"
-          }
-        />
+      <section id="home" className={styles.freelance}>
         <div
           className={styles.freelanceText}
           key={shouldAnimate ? "animated" : "static"}
@@ -209,7 +109,6 @@ export default function Home() {
 
           <motion.p
             key={shouldAnimate ? "p-animated" : "p-static"}
-            itemProp="description"
             {...fadeUp(titleDuration * 0.7)}
           >
             {texts.introText}

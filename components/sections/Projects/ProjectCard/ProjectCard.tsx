@@ -4,7 +4,7 @@ import { useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { type Project } from "../projectsData";
-import { type Locale } from "@/lib/i18n";
+import { getDictionary, type Locale } from "@/lib/i18n";
 import styles from "./ProjectCard.module.css";
 
 interface ProjectCardProps {
@@ -21,6 +21,8 @@ export default function ProjectCard({
   const contentRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const currentLocale = (pathname?.split("/")[1] || "fr") as Locale;
+
+  const previewAlt = `${project.titre} – ${getDictionary(currentLocale).seo.projectPreview}`;
 
   const devBadge =
     currentLocale === "fr"
@@ -41,12 +43,7 @@ export default function ProjectCard({
   const isInDevelopment = !project.liveUrl || !project.github;
 
   return (
-    <article
-      className={styles.card}
-      itemScope
-      itemType="https://schema.org/WebApplication"
-    >
-      <meta itemProp="description" content={project.description.join(". ")} />
+    <article className={styles.card}>
 
       <header className={styles.cardHeader} onClick={onToggle}>
         <button
@@ -90,7 +87,7 @@ export default function ProjectCard({
           )}
         </div>
 
-        <h3 className={styles.cardTitle} itemProp="name">
+        <h3 className={styles.cardTitle}>
           {project.titre}
         </h3>
       </header>
@@ -108,21 +105,19 @@ export default function ProjectCard({
               >
                 <Image
                   src={project.image}
-                  alt={`${project.titre} - Capture d'écran du projet web développé par Christophe Tesconi`}
+                  alt={previewAlt}
                   width={400}
                   height={300}
                   className={styles.projectImage}
-                  itemProp="image"
                 />
               </a>
             ) : (
               <Image
                 src={project.image}
-                alt={`${project.titre} - Capture d'écran du projet web développé par Christophe Tesconi`}
+                alt={previewAlt}
                 width={400}
                 height={300}
                 className={styles.projectImage}
-                itemProp="image"
               />
             )}
           </div>
@@ -133,10 +128,6 @@ export default function ProjectCard({
                 <li key={i}>{item}</li>
               ))}
             </ul>
-
-            {project.keywords && (
-              <meta itemProp="keywords" content={project.keywords.join(", ")} />
-            )}
 
             <div className={styles.links}>
               {isInDevelopment ? (
@@ -149,7 +140,6 @@ export default function ProjectCard({
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.cta}
-                      itemProp="url"
                     >
                       {project.liveCTA}
                     </a>
@@ -161,7 +151,6 @@ export default function ProjectCard({
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.githubLink}
-                      itemProp="codeRepository"
                     >
                       {project.githubCTA}
                     </a>

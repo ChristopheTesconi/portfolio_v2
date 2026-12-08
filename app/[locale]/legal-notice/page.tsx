@@ -1,10 +1,13 @@
 import LegalNotice from "@/components/sections/LegalNotice/LegalNotice";
+import { legalMetadata } from "@/lib/legalMetadata";
 
-export const metadata = {
-  title: "Legal Notice | Christophe Tesconi - Web Developer",
-  description:
-    "Legal information, SIRET, hosting and privacy policy - Christophe Tesconi, freelance fullstack web developer",
-};
+export function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return legalMetadata(params, "en");
+}
 
 export default function LegalNoticePage() {
   return <LegalNotice />;

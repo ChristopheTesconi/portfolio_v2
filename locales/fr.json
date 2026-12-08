@@ -8,8 +8,16 @@
     "prices": "Tarifs",
     "faq": "FAQ"
   },
-  "titleFreelance": "Chaque site est un lien précieux entre vous et vos utilisateurs.",
-  "titleHighlight": "un lien précieux",
+  "seo": {
+    "title": "Création de sites web pour PME suisses | Christophe Tesconi",
+    "description": "Sites web et applications sur-mesure pour PME suisses, dès 1 990 CHF. Développeur freelance près de Genève, ancien chef formé chez Alain Ducasse.",
+    "jobTitle": "Développeur web freelance",
+    "legalTitle": "Mentions légales",
+    "legalDescription": "Mentions légales de Christophe Tesconi, développeur web freelance : éditeur, SIRET, hébergement et protection des données.",
+    "projectPreview": "aperçu du projet"
+  },
+  "titleFreelance": "Sites web et applications sur-mesure pour les PME suisses",
+  "titleHighlight": "sur-mesure",
   "introSignature": "Christophe Tesconi, développeur web freelance",
   "introText": "Je crée des sites web et des applications pour les PME partout en Suisse. Ancien chef cuisinier, j'y applique l'exigence d'une cuisine étoilée.",
   "contactCTA": "Un projet ? Écrivez-moi",

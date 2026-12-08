@@ -35,13 +35,7 @@ export default function ServiceCard({
   }, [isOpen]);
 
   return (
-    <article
-      className={styles.card}
-      itemScope
-      itemType="https://schema.org/Service"
-    >
-      {/* ✅ META CACHÉE POUR SCHEMA.ORG (Description complète en STRING) */}
-      <meta itemProp="description" content={service.description.join(". ")} />
+    <article className={styles.card}>
 
       <header className={styles.cardHeader} onClick={onToggle}>
         <button
@@ -58,14 +52,13 @@ export default function ServiceCard({
         {/* <span className={styles.icon} aria-hidden="true">
           {service.icon}
         </span> */}
-        <h3 className={styles.cardTitle} itemProp="name">
+        <h3 className={styles.cardTitle}>
           {service.title}
         </h3>
       </header>
 
       <div className={styles.cardContent} ref={contentRef}>
         <div className={styles.contentInner}>
-          {/* ✅ UL SANS itemProp (déjà dans <meta>) */}
           <ul className={styles.description}>
             {service.description.map((item, i) => (
               <li key={i}>

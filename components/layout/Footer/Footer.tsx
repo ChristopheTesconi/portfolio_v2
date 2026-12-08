@@ -72,23 +72,17 @@ export default function Footer() {
       className={styles.footer}
       role="contentinfo"
       aria-label="Site footer"
-      itemScope
-      itemType="https://schema.org/WPFooter"
     >
       <div className={styles.footerContainer}>
         {/* Section About/Tagline */}
         <div className={styles.footerSection}>
-          <h2 className={styles.footerBrand} itemProp="name">
+          <h2 className={styles.footerBrand}>
             {t.footer.brand}
           </h2>
           <p className={styles.footerTagline}>{t.footer.tagline}</p>
           <address className={styles.footerAddress}>
-            <p
-              itemProp="address"
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-            >
-              <span itemProp="addressLocality">{t.footer.address}</span>
+            <p>
+              <span>{t.footer.address}</span>
             </p>
             <p>
               <a
@@ -99,7 +93,6 @@ export default function Footer() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                itemProp="telephone"
                 aria-label={`Contact via WhatsApp: ${t.footer.phone}`}
               >
                 {t.footer.phone}
@@ -108,7 +101,6 @@ export default function Footer() {
             <p>
               <a
                 href="mailto:contact@christophetesconidev.com"
-                itemProp="email"
                 aria-label={`Send email to ${t.footer.email}`}
               >
                 {t.footer.email}
@@ -333,10 +325,9 @@ export default function Footer() {
           >
             <Image
               src="/monlogo.png"
-              alt="Christophe Tesconi - Développeur Web Fullstack"
+              alt={`Christophe Tesconi – ${t.seo.jobTitle}`}
               width={110}
               height={110}
-              priority
               className={styles.footerLogo}
             />
           </a>

@@ -1,88 +1,64 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "bootswatch/dist/lux/bootstrap.min.css";
 
 import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
+import { getDictionary, type Locale } from "@/lib/i18n";
+import {
+  SITE_URL,
+  LOCALES,
+  DEFAULT_LOCALE,
+  CONTACT,
+  SAME_AS,
+  isLocale,
+  buildAlternates,
+  buildOpenGraph,
+} from "@/lib/site";
+
+// Seules les langues connues existent : /fr et /en sont générées au build,
+// toute autre valeur (ex. /favicon.ico, /wp-login.php) renvoie une 404.
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+export const dynamicParams = false;
+
+export const viewport: Viewport = {
+  themeColor: "#1f2039",
+};
+
+function resolveLocale(value: string): Locale {
+  return isLocale(value) ? value : DEFAULT_LOCALE;
+}
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const baseUrl = "https://christophetesconidev.com";
-
-  const titles = {
-    fr: "Christophe Tesconi - Développeur Web Fullstack Freelance Suisse",
-    en: "Christophe Tesconi - Freelance Fullstack Web Developer Switzerland",
-  };
-
-  const descriptions = {
-    fr: "Développeur web freelance et ancien chef cuisinier. Création de sites web et d'applications sur-mesure pour les PME suisses. Basé à Ferney-Voltaire, près de Genève.",
-    en: "Freelance web developer and former professional chef. I create custom websites and web applications for Swiss SMEs. Based in Ferney-Voltaire, right next to Geneva.",
-  };
+  const locale = resolveLocale((await params).locale);
+  const { seo } = getDictionary(locale);
+  const url = `${SITE_URL}/${locale}`;
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: {
-      default: titles[locale as keyof typeof titles],
+      default: seo.title,
       template: "%s | Christophe Tesconi",
     },
-    description: descriptions[locale as keyof typeof descriptions],
-    keywords: [
-      // Géographique (PRIORITÉ SEO LOCAL)
-      "développeur web Suisse romande",
-      "freelance Next.js Genève",
-      "développeur React Lausanne",
-      "freelance Symfony Suisse",
-      "développeur web Ferney-Voltaire",
-
-      // Services spécifiques
-      "création site web PME suisse",
-      "application web sur-mesure",
-      "développeur fullstack freelance",
-      "site internet multilingue",
-
-      // Techniques
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Symfony",
-      "PHP",
-
-      // Long-tail
-      "développeur web multilingue",
-      "freelance développement web Suisse",
-      "création site internet entreprise suisse",
-      "fullstack developer",
-      "web developer Switzerland",
-    ],
-    authors: [{ name: "Christophe Tesconi" }],
+    description: seo.description,
+    authors: [{ name: "Christophe Tesconi", url: SITE_URL }],
     creator: "Christophe Tesconi",
     publisher: "Christophe Tesconi",
-    metadataBase: new URL(baseUrl),
-    openGraph: {
-      title: titles[locale as keyof typeof titles],
-      description: descriptions[locale as keyof typeof descriptions],
-      type: "website",
-      locale: locale === "fr" ? "fr_FR" : "en_US",
-      url: `${baseUrl}/${locale}`,
-      siteName: "Christophe Tesconi Portfolio",
-      images: [
-        {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt:
-            locale === "fr"
-              ? "Christophe Tesconi - Développeur Web Fullstack Freelance Suisse"
-              : "Christophe Tesconi - Freelance Fullstack Web Developer Switzerland",
-        },
-      ],
-    },
+    alternates: buildAlternates(locale, { fr: "", en: "" }),
+    openGraph: buildOpenGraph(locale, {
+      title: seo.title,
+      description: seo.description,
+      url,
+    }),
     twitter: {
       card: "summary_large_image",
-      title: titles[locale as keyof typeof titles],
-      description: descriptions[locale as keyof typeof descriptions],
+      title: seo.title,
+      description: seo.description,
       images: ["/og-image.jpg"],
     },
     robots: {
@@ -96,19 +72,91 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
-    alternates: {
-      canonical: `${baseUrl}/${locale}`,
-      languages: {
-        fr: `${baseUrl}/fr`,
-        en: `${baseUrl}/en`,
-        "x-default": `${baseUrl}/fr`,
-      },
+    icons: {
+      icon: [
+        { url: "/favicon_512x512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: "/apple-touch-icon.png",
     },
-    category: "Technology",
-    // ✅ AJOUT : Google Search Console verification (à remplir après inscription)
-    // verification: {
-    //   google: "votre-code-google-search-console"
-    // }
+    manifest: "/manifest.json",
+  };
+}
+
+// Données structurées : un seul graphe cohérent (site, personne, activité)
+// au lieu de blocs dispersés et contradictoires dans les composants.
+function buildJsonLd(locale: Locale) {
+  const { seo } = getDictionary(locale);
+  const fr = locale === "fr";
+  const personId = `${SITE_URL}/#person`;
+  const businessId = `${SITE_URL}/#business`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: "Christophe Tesconi",
+        inLanguage: ["fr", "en"],
+        publisher: { "@id": personId },
+      },
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: "Christophe Tesconi",
+        url: SITE_URL,
+        image: `${SITE_URL}/christophe2.jpeg`,
+        jobTitle: seo.jobTitle,
+        email: `mailto:${CONTACT.email}`,
+        telephone: CONTACT.phone,
+        knowsLanguage: ["fr", "en"],
+        knowsAbout: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Symfony",
+          "PHP",
+          "Supabase",
+          "Python",
+          "React Native",
+          fr ? "Sites web multilingues" : "Multilingual websites",
+          fr ? "Référencement naturel (SEO)" : "Search engine optimisation (SEO)",
+          fr ? "Automatisation et intelligence artificielle" : "Automation and artificial intelligence",
+        ],
+        worksFor: { "@id": businessId },
+        sameAs: SAME_AS,
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": businessId,
+        name: fr
+          ? "Christophe Tesconi – Développeur web freelance"
+          : "Christophe Tesconi – Freelance web developer",
+        url: `${SITE_URL}/${locale}`,
+        description: seo.description,
+        image: `${SITE_URL}/og-image.jpg`,
+        logo: `${SITE_URL}/monlogo.png`,
+        email: CONTACT.email,
+        telephone: CONTACT.phone,
+        priceRange: fr ? "Dès 1 990 CHF" : "From CHF 1,990",
+        currenciesAccepted: "CHF, EUR",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "68 rue de Meyrin",
+          postalCode: "01210",
+          addressLocality: "Ferney-Voltaire",
+          addressCountry: "FR",
+        },
+        areaServed: [
+          { "@type": "Country", name: fr ? "Suisse" : "Switzerland" },
+          { "@type": "City", name: fr ? "Genève" : "Geneva" },
+          { "@type": "City", name: "Lausanne" },
+        ],
+        founder: { "@id": personId },
+        sameAs: SAME_AS,
+      },
+    ],
   };
 }
 
@@ -119,107 +167,26 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }>) {
-  const { locale } = await params;
+  const locale = resolveLocale((await params).locale);
+  // "<" échappé pour qu'aucun contenu ne puisse fermer la balise <script>.
+  const jsonLd = JSON.stringify(buildJsonLd(locale)).replace(/</g, "\\u003c");
 
   return (
-    <div>
-      <header>
-        <Navbar />
-      </header>
-      <main>{children}</main>
-      <Footer />
+    <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
+      <body suppressHydrationWarning style={{ margin: 0, padding: 0 }}>
+        <div>
+          <header>
+            <Navbar />
+          </header>
+          <main>{children}</main>
+          <Footer />
 
-      {/* ✅ SCHEMA.ORG PERSON (OPTIMISÉ AVEC DONNÉES LOCALES) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Christophe Tesconi",
-            jobTitle:
-              locale === "fr"
-                ? "Développeur Web Fullstack Freelance"
-                : "Freelance Fullstack Web Developer",
-            description:
-              locale === "fr"
-                ? "Développeur Web Fullstack spécialisé en React, Next.js et Symfony pour PME suisses"
-                : "Fullstack Web Developer specialized in React, Next.js and Symfony for Swiss SMEs",
-            url: "https://christophetesconidev.com",
-            email: "contact@christophetesconidev.com",
-            telephone: "+33786599327",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "68 rue de Meyrin",
-              addressLocality: "Ferney-Voltaire",
-              addressRegion: "Auvergne-Rhône-Alpes",
-              postalCode: "01210",
-              addressCountry: "FR",
-            },
-            areaServed: [
-              {
-                "@type": "Country",
-                name: "Switzerland",
-              },
-              {
-                "@type": "Place",
-                name: "Genève",
-              },
-              {
-                "@type": "Place",
-                name: "Lausanne",
-              },
-            ],
-            sameAs: [
-              "https://github.com/ChristopheTesconi",
-              "https://www.linkedin.com/in/christophe-tesconi/",
-              "https://www.malt.fr/profile/christophetesconi",
-            ],
-            knowsAbout: [
-              "React",
-              "Next.js",
-              "Symfony",
-              "TypeScript",
-              "JavaScript",
-              "PHP",
-              "Web Development",
-              "Fullstack Development",
-              "Frontend Development",
-              "Backend Development",
-            ],
-          }),
-        }}
-      />
-
-      {/* ✅ NOUVEAU : SCHEMA.ORG WEBSITE */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Christophe Tesconi Portfolio",
-            url: "https://christophetesconidev.com",
-            description:
-              locale === "fr"
-                ? "Portfolio de Christophe Tesconi, développeur web fullstack freelance spécialisé en React, Next.js et Symfony pour PME suisses"
-                : "Portfolio of Christophe Tesconi, freelance fullstack web developer specialized in React, Next.js and Symfony for Swiss SMEs",
-            inLanguage: locale === "fr" ? "fr-FR" : "en-US",
-            author: {
-              "@type": "Person",
-              name: "Christophe Tesconi",
-            },
-            potentialAction: {
-              "@type": "SearchAction",
-              target: {
-                "@type": "EntryPoint",
-                urlTemplate: `https://christophetesconidev.com/${locale}?q={search_term_string}`,
-              },
-              "query-input": "required name=search_term_string",
-            },
-          }),
-        }}
-      />
-    </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: jsonLd }}
+          />
+        </div>
+      </body>
+    </html>
   );
 }

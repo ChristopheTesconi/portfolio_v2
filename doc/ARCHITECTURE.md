@@ -13,7 +13,7 @@
 ```
 Requête HTTP (ex: GET /)
   → middleware.ts                              détection locale (header Accept-Language ou bot), redirection vers /fr ou /en
-  → app/[locale]/layout.tsx                     await params → { locale }, generateMetadata(locale) construit <title>/<meta>/JSON-LD Person+WebSite pour cette locale
+  → app/[locale]/layout.tsx                     await params → { locale }, generateMetadata(locale) construit <title>/<meta>/canonical/hreflang ; le layout rend <html lang> et le graphe JSON-LD (WebSite, Person, ProfessionalService)
   → app/[locale]/page.tsx                       server component, ne lit pas la locale lui-même, rend Home/Services/Projects/About/Pricing/Faq/Testimonials/Contact sans leur passer la locale en props
   → <Section>.tsx (ex: components/sections/Home/Home.tsx)   "use client", exécuté dans le navigateur
       → usePathname()                           lit l'URL courante côté client
@@ -77,7 +77,6 @@ locales/projects/fr.projects.json | en.projects.json     source de vérité (pro
           → NOTE FACTUELLE : le champ JSON `devBadge` (au niveau racine du fichier, hors des objets `projects[]`) n'est jamais lu par ce mapping ni par aucun composant — il n'a aucun effet sur le rendu.
   → components/sections/Projects/Projects.tsx  ("use client")
       → const projects = getProjects(currentLocale)
-      → construit un objet JSON-LD `ItemList`/`WebApplication` à partir de `projects` et l'injecte via <script type="application/ld+json">
       → projects.map(...) → rend un <ProjectCard project={project} .../> par projet, dans l'ordre du tableau JSON
   → components/sections/Projects/ProjectCard/ProjectCard.tsx  ("use client")
       → reçoit project en props
@@ -95,7 +94,7 @@ locales/projects/fr.projects.json | en.projects.json     source de vérité (pro
 
 | Fichier | Rendu | Preuve dans le code |
 |---|---|---|
-| `app/layout.tsx` | Serveur | Pas de `"use client"`. Composant racine synchrone, exporte `metadata`. |
+| `app/layout.tsx` | Serveur | Pas de `"use client"`. Racine minimale qui renvoie `children` (html/body dans `app/[locale]/layout.tsx`). |
 | `app/[locale]/layout.tsx` | Serveur (async) | Pas de `"use client"`. `async function LocaleLayout` + `await params`, `generateMetadata` async (API serveur uniquement). |
 | `app/[locale]/page.tsx` | Serveur | Pas de `"use client"`. Ne fait qu'assembler des imports de composants clients, aucun hook. |
 | `app/[locale]/legal-notice/page.tsx`, `mentions-legales/page.tsx` | Serveur | Pas de `"use client"`. Exportent un objet `metadata` statique (API réservée aux composants serveur). |
@@ -197,7 +196,7 @@ Fichier `.env.local` présent à la racine du dépôt (listé par `.gitignore` s
 | `tsconfig.json` | `strict: true`, alias `@/*` → racine du projet, cible `ES2017`, résolution `bundler` |
 | `eslint.config.mjs` | Règles `eslint-config-next` (`core-web-vitals` + `typescript`), ignore `.next/`, `out/`, `build/`, `next-env.d.ts` |
 | `middleware.ts` (`export const config`) | `matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\..*|api).*)"]` — détermine quelles routes passent par la logique de détection/redirection de locale |
-| `public/manifest.json` | Manifeste PWA (nom, icônes, couleur de thème `#1f2039`) référencé depuis `app/layout.tsx` via `<link rel="manifest">` |
+| `public/manifest.json` | Manifeste PWA (nom, icônes, couleur de thème `#1f2039`) référencé via `metadata.manifest` dans `app/[locale]/layout.tsx` |
 | `package.json` (`scripts`) | `dev` → `next dev`, `build` → `next build`, `start` → `next start`, `lint` → `eslint` |
 
 ---
@@ -212,7 +211,7 @@ Section la plus importante de ce document : chaque ligne décrit un endroit où 
 | La hauteur visuelle de la navbar (CSS) | Les 3 occurrences indépendantes de la valeur `90` (`navbarHeight` dans `Navbar.tsx` et `Footer.tsx`, calcul de scroll) **et** `scroll-margin-top: 90px` dans `app/globals.css` **et** `padding-top: 58px` sur `html, body` dans `app/globals.css` | Le scroll vers une section via les liens de nav/footer/ancre atterrit au mauvais endroit (chevauchement ou espace vide sous la navbar) | `grep navbarHeight` → 12 occurrences dans `Navbar.tsx`/`Footer.tsx` ; `app/globals.css` lignes 24 et 39 |
 | L'`id` d'un `<section id="...">` (ex. dans `Services.tsx`) | Le tableau `SECTIONS` dans `Navbar.tsx`, les `href="#..."` dans `Navbar.tsx` **et** `Footer.tsx` | Le lien de nav ne scrolle plus vers la section, et l'`IntersectionObserver` de `Navbar.tsx` ne détecte plus jamais cette section comme active | `Navbar.tsx` : `const SECTIONS = ["home","services","mesprojets","apropos","tarifs","faq","temoignages","contact"]` doit correspondre exactement aux `id` posés sur les balises `<section>` de `Home.tsx`, `Services.tsx`, `Projects.tsx`, `About.tsx`, `Pricing.tsx`, `Faq.tsx`, `Testimonials.tsx`, `Contact.tsx` |
 | Le nom du dossier de route `mentions-legales` ou `legal-notice` | La chaîne construite dans `Footer.tsx` : ``/${currentLocale}/${currentLocale === "fr" ? "mentions-legales" : "legal-notice"}`` | Le lien "mentions légales" du footer pointe vers une route 404 | `components/layout/Footer/Footer.tsx`, bloc `href` du lien légal |
-| Le nombre ou l'ordre des `locales` supportées | `middleware.ts` (`const locales = ["fr","en"]`), `lib/i18n.ts` (`type Locale`, objets `dictionaries`/`projectsDictionaries`), `app/[locale]/layout.tsx` (`titles`/`descriptions` Records + tous les ternaires `locale === "fr" ? X : Y`), `app/sitemap.ts` (routes codées en dur), `LegalNotice.tsx` (`content: Record<Locale, ...>`), et tout ternaire `currentLocale === "fr" ? X : Y` dans `Navbar.tsx`/`Footer.tsx`/`Contact.tsx`/`Home.tsx`/`Services.tsx`/`Projects.tsx`/`Pricing.tsx` | Nouvelle langue non détectée par le middleware, ou détectée mais affichant du texte français/anglais par défaut là où un composant utilise un ternaire binaire au lieu d'un lookup | Ternaires `currentLocale === "fr" ? ... : ...` trouvés dans au moins 7 composants ; aucun de ces composants ne gère un 3ᵉ cas |
+| Le nombre ou l'ordre des `locales` supportées | `middleware.ts` (`const locales = ["fr","en"]`), `lib/i18n.ts` (`type Locale`, objets `dictionaries`/`projectsDictionaries`), `lib/site.ts` (`LOCALES`, `LEGAL_PATHS`, `buildAlternates`, `buildOpenGraph`), clé `seo` de `locales/*.json`, ternaires `locale === "fr" ? X : Y` du JSON-LD dans `app/[locale]/layout.tsx`, `app/sitemap.ts` (routes codées en dur), redirections de `next.config.ts`, `LegalNotice.tsx` (`content: Record<Locale, ...>`), et tout ternaire `currentLocale === "fr" ? X : Y` dans `Navbar.tsx`/`Footer.tsx`/`Contact.tsx`/`Home.tsx`/`Services.tsx`/`Projects.tsx`/`Pricing.tsx` | Nouvelle langue non détectée par le middleware, ou détectée mais affichant du texte français/anglais par défaut là où un composant utilise un ternaire binaire au lieu d'un lookup | Ternaires `currentLocale === "fr" ? ... : ...` trouvés dans au moins 7 composants ; aucun de ces composants ne gère un 3ᵉ cas |
 | Le type `Locale` dans `lib/i18n.ts` | Le type `Locale` **redéfini indépendamment** dans `LegalNotice.tsx` (`type Locale = "en" \| "fr"`, non importé) | Les deux définitions divergent silencieusement si l'une est mise à jour et pas l'autre (aucune erreur de compilation tant que les deux restent des unions de string literals valides) | `LegalNotice.tsx` ligne 17 vs `lib/i18n.ts` ligne 6 |
 | La forme de l'objet `service` dans `locales/*.json` → `services.services[]` | L'interface `Service` dupliquée indépendamment dans `Services.tsx` **et** `ServiceCard.tsx` | Désynchronisation de types possible entre les deux fichiers (aucun import partagé) ; TypeScript ne détecte que les incompatibilités structurelles au moment de la compilation, pas les ajouts de champs non utilisés | Deux `interface Service { title, icon, description }` distinctes trouvées |
 | La forme d'un `package` dans `locales/*.json` → `pricing.packages[]` | L'interface `Package` dupliquée indépendamment dans `Pricing.tsx` **et** `PricingCard.tsx` | Idem | Deux `interface Package {...}` distinctes trouvées |
@@ -220,7 +219,7 @@ Section la plus importante de ce document : chaque ligne décrit un endroit où 
 | Le champ `devBadge` dans `locales/projects/*.projects.json` | Rien — ce champ n'est lu par aucun code | Éditer ce champ JSON n'a aucun effet visible ; le texte réellement affiché est recalculé en dur dans `ProjectCard.tsx` selon `currentLocale` | `projectsData.ts` ne mappe pas `devBadge` ; `ProjectCard.tsx` définit sa propre constante `devBadge` |
 | Le champ `footer.instagram` dans `locales/*.json` | Rien — ce champ n'est lu par aucun code | Éditer ce champ JSON n'a aucun effet visible ; `Footer.tsx` ne rend aucun lien Instagram | `grep instagram` ne retourne aucun usage dans `Footer.tsx` |
 | Le champ `lang` d'un témoignage dans le tableau `testimonials` (`Testimonials.tsx`) | Rien pour le filtrage — ce champ ne contrôle que le format de date dans `TestimonialCard.tsx` | Un témoignage marqué `lang: "fr"` reste visible sur la page `/en` (et inversement) ; il n'existe aucun filtrage par locale | `Testimonials.tsx` : `testimonials.map(...)` sans filtre sur `currentLocale` |
-| Une adresse postale / téléphone / e-mail réel(le) | Les blocs JSON-LD dupliqués dans `Home.tsx`, `Services.tsx` (indirectement via `areaServed`), `Projects.tsx`, `Pricing.tsx`, `Contact.tsx`, `LegalNotice.tsx`, `app/[locale]/layout.tsx` | Incohérence des données structurées schema.org (pas un plantage fonctionnel, mais un risque SEO/données trompeuses) | Coordonnées identiques copiées dans au moins 5 fichiers (voir aussi `doc/ARBORESCENCE.md` section 6) |
+| Une adresse postale / téléphone / e-mail réel(le) | `lib/site.ts` (`CONTACT`, `SAME_AS`) et l'adresse du graphe JSON-LD dans `app/[locale]/layout.tsx`, plus les textes visibles (`Footer.tsx`, `LegalNotice.tsx`, `Contact.tsx`) | Coordonnées affichées différentes de celles des données structurées | Garder les mêmes coordonnées partout (site, Google Business Profile, Malt) |
 
 ---
 
@@ -233,7 +232,7 @@ Section la plus importante de ce document : chaque ligne décrit un endroit où 
 3. Importer et rendre `<NomSection/>` dans `app/[locale]/page.tsx`, à la position voulue dans la liste JSX existante.
 4. Ajouter l'`id` de la nouvelle section au tableau `SECTIONS` dans `components/layout/Navbar/Navbar.tsx` (pour que l'`IntersectionObserver` la détecte comme section active).
 5. Ajouter un `<Nav.Item>`/`<Nav.Link href="/${currentLocale}#id">` dans `Navbar.tsx` et un `<li><a href="...">` correspondant dans `Footer.tsx`, avec un libellé traduit (nouvelle clé dans `nav`/`footer` de `locales/*.json`, voir étape 2).
-6. Si des données structurées SEO sont voulues pour cette section, construire manuellement un objet JSON-LD et l'injecter via `<script type="application/ld+json">` — aucun helper partagé n'existe pour cela dans le code actuel (chaque section réécrit son propre bloc, voir `doc/ARBORESCENCE.md` section 6).
+6. Ne pas ajouter de JSON-LD dans la section : les données structurées sont centralisées dans `app/[locale]/layout.tsx`.
 7. Aucune modification de `app/globals.css` n'est nécessaire pour le décalage de scroll : la règle `section[id] { scroll-margin-top: 90px }` s'applique automatiquement à toute nouvelle `<section id="...">`.
 
 ### 6.2 Ajouter une langue
@@ -241,7 +240,7 @@ Section la plus importante de ce document : chaque ligne décrit un endroit où 
 1. `middleware.ts` : ajouter le code de la nouvelle langue au tableau `const locales = ["fr", "en"]`.
 2. `lib/i18n.ts` : étendre `export type Locale = "fr" | "en"` avec le nouveau code, importer les nouveaux fichiers JSON, ajouter une entrée dans `dictionaries` et dans `projectsDictionaries`.
 3. Créer `locales/<code>.json` (même forme que `fr.json`/`en.json`, voir section 3.1) et `locales/projects/<code>.projects.json` (voir section 3.2).
-4. `app/[locale]/layout.tsx` : ajouter le nouveau code aux `Record` `titles` et `descriptions` dans `generateMetadata`. **Convertir tous les ternaires binaires `locale === "fr" ? X : Y` de ce fichier** (JSON-LD `areaServed`, `openGraph.locale`, description du schema WebSite) en une structure à 3 branches ou plus — ce ne sont pas des lookups sur un objet mais des ternaires en dur qui ne gèrent que 2 cas.
+4. `lib/site.ts` : ajouter la langue à `LOCALES`, son slug à `LEGAL_PATHS`, et compléter `buildAlternates` (hreflang) et `buildOpenGraph` (`og:locale`). Ajouter la clé `seo` dans le nouveau fichier `locales/xx.json`. **Convertir les ternaires binaires `locale === "fr" ? X : Y` du JSON-LD** de `app/[locale]/layout.tsx` en lookups à 3 cas ou plus.
 5. Répéter la même conversion de ternaire dans chaque composant qui contient `currentLocale === "fr" ? X : Y` : au minimum `Navbar.tsx`, `Footer.tsx`, `Contact.tsx`, `Home.tsx`, `Services.tsx`, `Projects.tsx`, `Pricing.tsx` (textes WhatsApp, `aria-label`, chaînes de JSON-LD non issues de `locales/*.json`).
 6. `LegalNotice.tsx` : ajouter une entrée pour le nouveau code dans l'objet `content: Record<Locale, ContentTranslation>` défini en dur dans ce fichier (il ne lit pas `locales/*.json`, voir section 1.1). Mettre à jour aussi le type local `type Locale = "en" | "fr"` de ce même fichier (non synchronisé automatiquement avec `lib/i18n.ts`, voir section 5).
 7. `Navbar.tsx` : ajouter un nouveau `<Dropdown.Item>` dans le sélecteur de langue (`changeLanguage(newLocale)`). Non déterminé si un composant équivalent existe côté `Footer.tsx` (aucun sélecteur de langue constaté dans ce fichier).
@@ -253,5 +252,5 @@ Section la plus importante de ce document : chaque ligne décrit un endroit où 
 1. Ajouter un objet au tableau `projects` de `locales/projects/fr.projects.json`, avec les champs `titre, image, description[], keywords?[], github, githubCTA, liveUrl?, liveCTA?` (voir contrat en section 3.2).
 2. Ajouter l'entrée correspondante (traduite) au tableau `projects` de `locales/projects/en.projects.json`.
 3. Déposer le fichier image référencé par le champ `image` dans `public/projects/` (le chemin JSON, ex. `"/projects/nouveau-logo.png"`, est résolu tel quel par `next/image` depuis la racine `public/`).
-4. Aucune modification de code n'est nécessaire : `Projects.tsx` et `ProjectCard.tsx` s'adaptent automatiquement à la longueur du tableau `projects` (mapping direct, pas de limite codée en dur constatée) et le bloc JSON-LD de `Projects.tsx` est régénéré à partir des mêmes données.
+4. Aucune modification de code n'est nécessaire : `Projects.tsx` et `ProjectCard.tsx` s'adaptent automatiquement à la longueur du tableau `projects` (mapping direct, pas de limite codée en dur constatée).
 5. Si `liveUrl` ou `github` est omis (chaîne vide ou absente), `ProjectCard.tsx` affiche automatiquement le badge "en développement/in development" codé en dur au lieu des liens (`isInDevelopment = !project.liveUrl || !project.github`) — aucune configuration supplémentaire requise pour ce cas.

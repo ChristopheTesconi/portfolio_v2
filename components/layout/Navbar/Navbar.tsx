@@ -8,6 +8,7 @@ import { FaGlobe, FaWhatsapp } from "react-icons/fa";
 import { useRouter, usePathname } from "next/navigation";
 import styles from "./Navbar.module.css";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { switchLocalePath } from "@/lib/site";
 
 const SECTIONS = [
   "home",
@@ -130,23 +131,24 @@ export default function NavBar() {
     }
   };
 
+  // Lien réel vers la page équivalente dans l'autre langue (crawlable par Google).
+  const localeHref = (locale: Locale) =>
+    switchLocalePath(pathname || `/${currentLocale}`, currentLocale, locale);
+
   const changeLanguage = (newLocale: Locale) => {
     closeNav();
 
     if (newLocale === currentLocale) return;
 
     const currentHash = window.location.hash || "";
-    const pathWithoutLocale = pathname?.replace(`/${currentLocale}`, "") || "/";
+    const hashToKeep = isHomePage ? currentHash : "";
 
-    const isOnHomePage = pathWithoutLocale === "/" || pathWithoutLocale === "";
-    const hashToKeep = isOnHomePage ? currentHash : "";
-
-    const newUrl = `/${newLocale}${pathWithoutLocale}${hashToKeep}`;
+    const newUrl = `${localeHref(newLocale)}${hashToKeep}`;
 
     router.push(newUrl);
 
     setTimeout(() => {
-      if (isOnHomePage && hashToKeep) {
+      if (isHomePage && hashToKeep) {
         const element = document.getElementById(hashToKeep.substring(1));
         if (element) {
           const navbarHeight = 90;
@@ -183,8 +185,6 @@ export default function NavBar() {
       as="nav"
       role="navigation"
       aria-label="Main navigation"
-      itemScope
-      itemType="https://schema.org/SiteNavigationElement"
     >
       <Container fluid>
         <Navbar.Brand
@@ -195,15 +195,13 @@ export default function NavBar() {
             scrollToTop();
           }}
           className={styles.navbarBrand}
-          itemProp="url"
         >
           <Image
             src="/monlogo.png"
-            alt="Christophe Tesconi - Développeur Web Fullstack Freelance"
+            alt={`Christophe Tesconi – ${t.seo.jobTitle}`}
             width={50}
             height={50}
             priority
-            itemProp="logo"
           />
         </Navbar.Brand>
 
@@ -218,10 +216,9 @@ export default function NavBar() {
                   scrollToTop();
                 }}
                 aria-label="Go to home section"
-                itemProp="url"
                 className={linkClass("home")}
               >
-                <span itemProp="name">{t.nav.home}</span>
+                <span>{t.nav.home}</span>
               </Nav.Link>
             </Nav.Item>
             <Nav.Item as="li">
@@ -233,10 +230,9 @@ export default function NavBar() {
                   scrollToSection("services");
                 }}
                 aria-label="Discover my services"
-                itemProp="url"
                 className={linkClass("services")}
               >
-                <span itemProp="name">{t.nav.services}</span>
+                <span>{t.nav.services}</span>
               </Nav.Link>
             </Nav.Item>
             <Nav.Item as="li">
@@ -248,10 +244,9 @@ export default function NavBar() {
                   scrollToSection("mesprojets");
                 }}
                 aria-label="View my projects"
-                itemProp="url"
                 className={linkClass("mesprojets")}
               >
-                <span itemProp="name">{t.nav.projects}</span>
+                <span>{t.nav.projects}</span>
               </Nav.Link>
             </Nav.Item>
             <Nav.Item as="li">
@@ -263,10 +258,9 @@ export default function NavBar() {
                   scrollToSection("apropos");
                 }}
                 aria-label="Learn about me"
-                itemProp="url"
                 className={linkClass("apropos")}
               >
-                <span itemProp="name">{t.nav.about}</span>
+                <span>{t.nav.about}</span>
               </Nav.Link>
             </Nav.Item>
             <Nav.Item as="li">
@@ -278,10 +272,9 @@ export default function NavBar() {
                   scrollToSection("tarifs");
                 }}
                 aria-label="View my prices"
-                itemProp="url"
                 className={linkClass("tarifs")}
               >
-                <span itemProp="name">{t.nav.prices}</span>
+                <span>{t.nav.prices}</span>
               </Nav.Link>
             </Nav.Item>
             <Nav.Item as="li">
@@ -293,10 +286,9 @@ export default function NavBar() {
                   scrollToSection("faq");
                 }}
                 aria-label="Read the FAQ"
-                itemProp="url"
                 className={linkClass("faq")}
               >
-                <span itemProp="name">{t.nav.faq}</span>
+                <span>{t.nav.faq}</span>
               </Nav.Link>
             </Nav.Item>
             <Nav.Item as="li">
@@ -308,10 +300,9 @@ export default function NavBar() {
                   scrollToSection("contact");
                 }}
                 aria-label="Contact me"
-                itemProp="url"
                 className={linkClass("contact")}
               >
-                <span itemProp="name">{t.nav.contact}</span>
+                <span>{t.nav.contact}</span>
               </Nav.Link>
             </Nav.Item>
           </Nav>
@@ -344,9 +335,10 @@ export default function NavBar() {
               <FaGlobe size={24} />
             </Dropdown.Toggle>
 
-            <Dropdown.Menu>
+            <Dropdown.Menu renderOnMount>
               <Dropdown.Item
-                href="#"
+                href={localeHref("fr")}
+                hrefLang="fr"
                 onClick={(e) => {
                   e.preventDefault();
                   changeLanguage("fr");
@@ -356,7 +348,8 @@ export default function NavBar() {
                 🇫🇷 Français
               </Dropdown.Item>
               <Dropdown.Item
-                href="#"
+                href={localeHref("en")}
+                hrefLang="en"
                 onClick={(e) => {
                   e.preventDefault();
                   changeLanguage("en");

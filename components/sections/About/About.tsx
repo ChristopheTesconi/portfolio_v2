@@ -69,15 +69,9 @@ export default function About() {
     : {};
 
   return (
-    <section
-      id="apropos"
-      className={styles.about}
-      itemScope
-      itemType="https://schema.org/AboutPage"
-    >
+    <section id="apropos" className={styles.about}>
       <motion.h2
         key={shouldAnimate ? "h2-a" : "h2-s"}
-        itemProp="name"
         {...fadeUp(0)}
       >
         {t.about.title}
@@ -101,8 +95,6 @@ export default function About() {
             sizes="(max-width: 767px) 250px, (max-width: 991px) 300px, 250px"
             className={styles.photo}
             style={{ width: "100%", height: "auto" }}
-            priority
-            itemProp="image"
           />
         </motion.div>
 

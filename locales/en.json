@@ -8,8 +8,16 @@
     "prices": "Prices",
     "faq": "FAQ"
   },
-  "titleFreelance": "Every website is a valuable link between you and your users.",
-  "titleHighlight": "a valuable link",
+  "seo": {
+    "title": "Freelance Web Developer for Swiss SMEs | Christophe Tesconi",
+    "description": "Custom websites and web apps for Swiss SMEs, from CHF 1,990. Freelance developer near Geneva, a former chef trained at Alain Ducasse.",
+    "jobTitle": "Freelance web developer",
+    "legalTitle": "Legal notice",
+    "legalDescription": "Legal notice of Christophe Tesconi, freelance web developer: publisher, SIRET number, hosting and data protection.",
+    "projectPreview": "project preview"
+  },
+  "titleFreelance": "Custom websites and applications for Swiss SMEs",
+  "titleHighlight": "Custom",
   "introSignature": "Christophe Tesconi, freelance web developer",
   "introText": "I build websites and applications for SMEs in every region of Switzerland. A former professional chef, I bring the same precision as a starred kitchen.",
   "contactCTA": "Got a project? Write to me",

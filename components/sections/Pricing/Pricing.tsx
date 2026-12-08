@@ -69,71 +69,11 @@ export default function Pricing() {
 
   const maintenance: Maintenance | undefined = t.pricing.maintenance;
 
-  const pricingSchema = {
-    "@context": "https://schema.org",
-    "@type": "OfferCatalog",
-    name: t.pricing.title,
-    description:
-      currentLocale === "fr"
-        ? "Tarifs de développement web fullstack pour PME suisses : sites essentiels, sites complets multilingues et applications sur-mesure"
-        : "Fullstack web development pricing for Swiss SMEs: essential sites, complete multilingual websites and custom applications",
-    itemListElement: t.pricing.packages.map((pkg: Package, index: number) => ({
-      "@type": "Offer",
-      position: index + 1,
-      name: pkg.name,
-      description: pkg.features.join(". "),
-      ...(pkg.price !== "Sur devis" &&
-        pkg.price !== "On quote" && {
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            price: pkg.price.replace(/[^\d]/g, ""),
-            priceCurrency: "CHF",
-            valueAddedTaxIncluded: false,
-          },
-        }),
-      ...(pkg.price === "Sur devis" || pkg.price === "On quote"
-        ? {
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              priceCurrency: "CHF",
-              price: "0",
-              description:
-                currentLocale === "fr"
-                  ? "Prix sur devis selon le projet"
-                  : "Price on quote depending on project",
-            },
-          }
-        : {}),
-      seller: {
-        "@type": "Person",
-        name: "Christophe Tesconi",
-        url: "https://christophetesconidev.com",
-      },
-      areaServed: [
-        { "@type": "Country", name: "Switzerland" },
-        { "@type": "Country", name: "France" },
-      ],
-      availability: "https://schema.org/InStock",
-      url: "https://christophetesconidev.com#contact",
-    })),
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }}
-      />
-
-      <section
-        id="tarifs"
-        className={styles.pricing}
-        itemScope
-        itemType="https://schema.org/OfferCatalog"
-      >
+      <section id="tarifs" className={styles.pricing}>
         <motion.h2
           key={shouldAnimate ? "h2-a" : "h2-s"}
-          itemProp="name"
           {...fadeUp(0)}
         >
           {t.pricing.title}
