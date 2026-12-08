@@ -128,9 +128,9 @@
       },
       {
         "name": "Sur-mesure",
-        "price": "Sur devis",
-        "priceNote": "Selon votre projet",
-        "installment": "premier échange gratuit",
+        "price": "7 900 CHF",
+        "priceNote": "À partir de",
+        "installment": "ou ~1 320 CHF/mois en 6 fois",
         "features": [
           "Application web sur-mesure",
           "Connectée à vos outils métier",
@@ -166,7 +166,7 @@
     "items": [
       {
         "question": "Combien coûte un site web ?",
-        "answer": "Un site Essentiel démarre à 1 990 CHF, un site Complet à 3 900 CHF. Les applications sur-mesure sont chiffrées sur devis, après un premier échange gratuit. Vous savez exactement ce que vous payez avant de commencer."
+        "answer": "Un site Essentiel démarre à 1 990 CHF, un site Complet à 3 900 CHF. Une application sur-mesure démarre à 7 900 CHF, une automatisation à 990 CHF ; le prix exact est fixé dans le devis, après un premier échange gratuit. Vous savez exactement ce que vous payez avant de commencer."
       },
       {
         "question": "Peut-on payer en plusieurs fois ?",

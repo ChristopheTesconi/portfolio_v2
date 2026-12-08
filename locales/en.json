@@ -128,9 +128,9 @@
       },
       {
         "name": "Custom",
-        "price": "On quote",
-        "priceNote": "Based on your project",
-        "installment": "free initial consultation",
+        "price": "CHF 7,900",
+        "priceNote": "Starting from",
+        "installment": "or ~CHF 1,320/month over 6 months",
         "features": [
           "Custom web application",
           "Connected to your tools",
@@ -166,7 +166,7 @@
     "items": [
       {
         "question": "How much does a website cost?",
-        "answer": "An Essential website starts at CHF 1,990 and a Complete website at CHF 3,900. Custom applications are quoted individually, after a free first conversation. You know exactly what you are paying before we get started."
+        "answer": "An Essential website starts at CHF 1,990 and a Complete website at CHF 3,900. A custom application starts at CHF 7,900 and an automation at CHF 990; the exact price is set in the quote, after a free first conversation. You know exactly what you are paying before we get started."
       },
       {
         "question": "Can I pay in installments?",
