@@ -81,7 +81,9 @@
   color: rgb(165, 180, 252);
 }
 
-.section p {
+/* Seulement le texte de la page : les cartes tarifs gardent leurs propres styles. */
+.section > p,
+.faqItem p {
   font-size: 1.05rem;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.9);
@@ -308,7 +310,8 @@
     font-size: 1.4rem;
   }
 
-  .section p,
+  .section > p,
+  .faqItem p,
   .list li,
   .steps li {
     font-size: 0.95rem;

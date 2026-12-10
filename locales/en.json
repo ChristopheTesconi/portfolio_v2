@@ -10,7 +10,7 @@
   },
   "seo": {
     "title": "Freelance Web Developer for Swiss SMEs | Christophe Tesconi",
-    "description": "Custom websites and web apps for Swiss SMEs, from CHF 1,990. Freelance developer near Geneva, a former chef trained at Alain Ducasse.",
+    "description": "Custom websites and web apps for Swiss SMEs, from CHF 1,990. Freelance developer near Geneva, a former chef trained at Alain Ducasse.",
     "jobTitle": "Freelance web developer",
     "legalTitle": "Legal notice",
     "legalDescription": "Legal notice of Christophe Tesconi, freelance web developer: publisher, SIRET number, hosting and data protection.",
@@ -108,9 +108,9 @@
     "packages": [
       {
         "name": "Essential",
-        "price": "CHF 1,990",
+        "price": "CHF 1,990",
         "priceNote": "Starting from",
-        "installment": "or ~CHF 665/month over 3 months",
+        "installment": "or ~CHF 665/month over 3 months",
         "features": [
           "Mobile and desktop ready",
           "Design that fits your brand",
@@ -120,9 +120,9 @@
       },
       {
         "name": "Complete",
-        "price": "CHF 3,900",
+        "price": "CHF 3,900",
         "priceNote": "Starting from",
-        "installment": "or ~CHF 1,300/month over 3 months",
+        "installment": "or ~CHF 1,300/month over 3 months",
         "recommended": true,
         "features": [
           "Everything in Essential, plus:",
@@ -134,9 +134,9 @@
       },
       {
         "name": "Custom",
-        "price": "CHF 7,900",
+        "price": "CHF 7,900",
         "priceNote": "Starting from",
-        "installment": "or ~CHF 1,320/month over 6 months",
+        "installment": "or ~CHF 1,320/month over 6 months",
         "features": [
           "Custom web application",
           "Connected to your tools",
@@ -147,9 +147,9 @@
     ],
     "maintenance": {
       "name": "Maintenance & peace of mind",
-      "price": "CHF 89",
+      "price": "CHF 89",
       "period": "/month",
-      "annualPrice": "CHF 890/year",
+      "annualPrice": "CHF 890/year",
       "annualSaving": "2 months free",
       "features": [
         "Regular updates and backups",
@@ -172,7 +172,7 @@
     "items": [
       {
         "question": "How much does a website cost?",
-        "answer": "An Essential website starts at CHF 1,990 and a Complete website at CHF 3,900. A custom application starts at CHF 7,900 and an automation at CHF 990; the exact price is set in the quote, after a free first conversation. You know exactly what you are paying before we get started."
+        "answer": "An Essential website starts at CHF 1,990 and a Complete website at CHF 3,900. A custom application starts at CHF 7,900 and an automation at CHF 990; the exact price is set in the quote, after a free first conversation. You know exactly what you are paying before we get started."
       },
       {
         "question": "Can I pay in installments?",
@@ -192,7 +192,7 @@
       },
       {
         "question": "What happens after launch?",
-        "answer": "Once the project is paid for, the website, the code and the domain name are yours. A bug that comes from my work, I fix at no charge. For everything else, you choose: maintenance at CHF 89/month or a price per task."
+        "answer": "Once the project is paid for, the website, the code and the domain name are yours. A bug that comes from my work, I fix at no charge. For everything else, you choose: maintenance at CHF 89/month or a price per task."
       }
     ]
   },

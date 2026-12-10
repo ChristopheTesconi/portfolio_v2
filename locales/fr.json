@@ -10,7 +10,7 @@
   },
   "seo": {
     "title": "Création de sites web pour PME suisses | Christophe Tesconi",
-    "description": "Sites web et applications sur-mesure pour PME suisses, dès 1 990 CHF. Développeur freelance près de Genève, ancien chef formé chez Alain Ducasse.",
+    "description": "Sites web et applications sur-mesure pour PME suisses, dès 1 990 CHF. Développeur freelance près de Genève, ancien chef formé chez Alain Ducasse.",
     "jobTitle": "Développeur web freelance",
     "legalTitle": "Mentions légales",
     "legalDescription": "Mentions légales de Christophe Tesconi, développeur web freelance : éditeur, SIRET, hébergement et protection des données.",
@@ -108,9 +108,9 @@
     "packages": [
       {
         "name": "Essentiel",
-        "price": "1 990 CHF",
+        "price": "1 990 CHF",
         "priceNote": "À partir de",
-        "installment": "ou ~665 CHF/mois en 3 fois",
+        "installment": "ou ~665 CHF/mois en 3 fois",
         "features": [
           "Compatible mobile et ordinateur",
           "Design à votre image",
@@ -120,9 +120,9 @@
       },
       {
         "name": "Complet",
-        "price": "3 900 CHF",
+        "price": "3 900 CHF",
         "priceNote": "À partir de",
-        "installment": "ou ~1 300 CHF/mois en 3 fois",
+        "installment": "ou ~1 300 CHF/mois en 3 fois",
         "recommended": true,
         "features": [
           "Tout l'Essentiel, et en plus :",
@@ -134,9 +134,9 @@
       },
       {
         "name": "Sur-mesure",
-        "price": "7 900 CHF",
+        "price": "7 900 CHF",
         "priceNote": "À partir de",
-        "installment": "ou ~1 320 CHF/mois en 6 fois",
+        "installment": "ou ~1 320 CHF/mois en 6 fois",
         "features": [
           "Application web sur-mesure",
           "Connectée à vos outils métier",
@@ -147,9 +147,9 @@
     ],
     "maintenance": {
       "name": "Maintenance & sérénité",
-      "price": "89 CHF",
+      "price": "89 CHF",
       "period": "/mois",
-      "annualPrice": "890 CHF/an",
+      "annualPrice": "890 CHF/an",
       "annualSaving": "soit 2 mois offerts",
       "features": [
         "Mises à jour et sauvegardes régulières",
@@ -172,7 +172,7 @@
     "items": [
       {
         "question": "Combien coûte un site web ?",
-        "answer": "Un site Essentiel démarre à 1 990 CHF, un site Complet à 3 900 CHF. Une application sur-mesure démarre à 7 900 CHF, une automatisation à 990 CHF ; le prix exact est fixé dans le devis, après un premier échange gratuit. Vous savez exactement ce que vous payez avant de commencer."
+        "answer": "Un site Essentiel démarre à 1 990 CHF, un site Complet à 3 900 CHF. Une application sur-mesure démarre à 7 900 CHF, une automatisation à 990 CHF ; le prix exact est fixé dans le devis, après un premier échange gratuit. Vous savez exactement ce que vous payez avant de commencer."
       },
       {
         "question": "Peut-on payer en plusieurs fois ?",
@@ -192,7 +192,7 @@
       },
       {
         "question": "Que se passe-t-il après la mise en ligne ?",
-        "answer": "Une fois le projet payé, le site, le code et le nom de domaine sont à vous. Un bug qui vient de mon travail, je le corrige gratuitement. Pour le reste, vous choisissez : maintenance à 89 CHF/mois ou prix à la tâche."
+        "answer": "Une fois le projet payé, le site, le code et le nom de domaine sont à vous. Un bug qui vient de mon travail, je le corrige gratuitement. Pour le reste, vous choisissez : maintenance à 89 CHF/mois ou prix à la tâche."
       }
     ]
   },

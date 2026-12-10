@@ -8,10 +8,10 @@
   "pages": {
     "websites": {
       "name": "Website design",
-      "metaTitle": "Website design for Swiss SMEs, from CHF 1,990",
+      "metaTitle": "Website design for Swiss SMEs, from CHF 1,990",
       "metaDescription": "Business or multilingual FR/EN/DE website for Swiss SMEs: designed around your brand, visible on Google, live in 3 to 4 weeks. The site and code are yours.",
       "h1": "Website design for Swiss SMEs",
-      "intro": "I build professional websites for SMEs in French-speaking Switzerland and across the whole country. An Essential website starts at CHF 1,990 and goes live in 3 to 4 weeks; a multilingual Complete website (French, English, German) starts at CHF 3,900. Once paid for, the website, the code and the domain name belong to you.",
+      "intro": "I build professional websites for SMEs in French-speaking Switzerland and across the whole country. An Essential website starts at CHF 1,990 and goes live in 3 to 4 weeks; a multilingual Complete website (French, English, German) starts at CHF 3,900. Once paid for, the website, the code and the domain name belong to you.",
       "minPrice": 1990,
       "sections": [
         {
@@ -107,7 +107,7 @@
         },
         {
           "q": "What happens after launch?",
-          "a": "The website is yours; a bug caused by my work is fixed free of charge; maintenance is available at CHF 89/month if you want it."
+          "a": "The website is yours; a bug caused by my work is fixed free of charge; maintenance is available at CHF 89/month if you want it."
         }
       ],
       "cta": {
@@ -117,10 +117,10 @@
     },
     "apps": {
       "name": "Custom web application",
-      "metaTitle": "Custom web application for Swiss SMEs, from CHF 7,900",
-      "metaDescription": "Platform, client portal or business tool built around the way you work, from CHF 7,900. Example: Zenevents.ch. Free first conversation.",
+      "metaTitle": "Custom web application for Swiss SMEs, from CHF 7,900",
+      "metaDescription": "Platform, client portal or business tool built around the way you work, from CHF 7,900. Example: Zenevents.ch. Free first conversation.",
       "h1": "A custom web application for your business",
-      "intro": "When a website is no longer enough, I build the tool that fits the way you work: a matchmaking platform, a client portal, a back office for your team. A simple tool starts at CHF 7,900; every project is priced after a free first conversation, with a quote that details each line and what is not included.",
+      "intro": "When a website is no longer enough, I build the tool that fits the way you work: a matchmaking platform, a client portal, a back office for your team. A simple tool starts at CHF 7,900; every project is priced after a free first conversation, with a quote that details each line and what is not included.",
       "minPrice": 7900,
       "sections": [
         {
@@ -185,7 +185,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "A custom application starts at CHF 7,900 (or ~CHF 1,320/month over 6 months, with no fees). The price depends on what the tool has to do: a back office for your team costs less than a platform with client accounts, online payment or a link to your CRM. The quote details every line, after a free first conversation. And if a Complete website at CHF 3,900 meets your needs, I'll tell you."
+              "text": "A custom application starts at CHF 7,900 (or ~CHF 1,320/month over 6 months, with no fees). The price depends on what the tool has to do: a back office for your team costs less than a platform with client accounts, online payment or a link to your CRM. The quote details every line, after a free first conversation. And if a Complete website at CHF 3,900 meets your needs, I'll tell you."
             }
           ]
         },
@@ -231,10 +231,10 @@
     },
     "automation": {
       "name": "Automation and AI",
-      "metaTitle": "Automation and AI for Swiss SMEs, from CHF 990",
-      "metaDescription": "Quotes and reminders sent automatically, an AI assistant that answers from your documents: useful automations for Swiss SMEs, from CHF 990.",
+      "metaTitle": "Automation and AI for Swiss SMEs, from CHF 990",
+      "metaDescription": "Quotes and reminders sent automatically, an AI assistant that answers from your documents: useful automations for Swiss SMEs, from CHF 990.",
       "h1": "Automation and artificial intelligence for SMEs",
-      "intro": "I automate the repetitive tasks of SMEs and bring in AI where it saves time: quote requests and confirmations sent automatically, content translated into your customers' languages, an assistant that answers from your documents only. A first automation starts at CHF 990; we start with the task that costs you the most time.",
+      "intro": "I automate the repetitive tasks of SMEs and bring in AI where it saves time: quote requests and confirmations sent automatically, content translated into your customers' languages, an assistant that answers from your documents only. A first automation starts at CHF 990; we start with the task that costs you the most time.",
       "minPrice": 990,
       "sections": [
         {
@@ -256,7 +256,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "An automation starts at CHF 990: a repetitive task that runs on its own (quotes, confirmations or reminders sent, emails sorted). An AI assistant that answers from your documents starts at CHF 4,900. Projects where AI acts in your CRM, ERP or invoicing are priced on quote. AI usage costs (subscriptions, APIs) are passed on at cost and itemized in the quote."
+              "text": "An automation starts at CHF 990: a repetitive task that runs on its own (quotes, confirmations or reminders sent, emails sorted). An AI assistant that answers from your documents starts at CHF 4,900. Projects where AI acts in your CRM, ERP or invoicing are priced on quote. AI usage costs (subscriptions, APIs) are passed on at cost and itemized in the quote."
             }
           ]
         },
@@ -317,7 +317,7 @@
         },
         {
           "q": "How much does it cost?",
-          "a": "An automation starts at CHF 990, an AI assistant on your documents at CHF 4,900. The exact price is set in the quote, after a free first conversation."
+          "a": "An automation starts at CHF 990, an AI assistant on your documents at CHF 4,900. The exact price is set in the quote, after a free first conversation."
         }
       ],
       "cta": {
