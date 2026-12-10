@@ -1,0 +1,329 @@
+{
+  "common": {
+    "breadcrumbLabel": "Fil d'Ariane",
+    "breadcrumbHome": "Accueil",
+    "faqTitle": "Questions fréquentes",
+    "otherServicesTitle": "Mes autres services"
+  },
+  "pages": {
+    "websites": {
+      "name": "Création de site internet",
+      "metaTitle": "Création de site internet pour PME suisses, dès 1 990 CHF",
+      "metaDescription": "Site vitrine ou multilingue FR/EN/DE pour PME suisses : à votre image, visible sur Google, en ligne en 3 à 4 semaines. Le site et le code sont à vous.",
+      "h1": "Création de site internet pour les PME suisses",
+      "intro": "Je crée des sites internet professionnels pour les PME de Suisse romande et de toute la Suisse. Un site Essentiel démarre à 1 990 CHF et il est en ligne en 3 à 4 semaines ; un site Complet multilingue (français, anglais, allemand) démarre à 3 900 CHF. Une fois payé, le site, le code et le nom de domaine vous appartiennent.",
+      "minPrice": 1990,
+      "sections": [
+        {
+          "title": "Ce que vous obtenez",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Un site à votre image, lisible sur téléphone et ordinateur",
+                "Construit pour être trouvé sur Google dans votre région",
+                "En plusieurs langues si vos clients parlent français, allemand ou anglais",
+                "Réservation en ligne, WhatsApp ou formulaire de devis, selon votre activité",
+                "La formation pour modifier vos contenus vous-même"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Combien coûte un site internet ?",
+          "blocks": [
+            { "type": "pricing" },
+            {
+              "type": "p",
+              "text": "Paiement en 2 à 6 fois sans frais, en CHF ou EUR. Hébergement et nom de domaine inclus la première année."
+            },
+            {
+              "type": "homeLink",
+              "hash": "tarifs",
+              "label": "Voir tous les tarifs et la maintenance"
+            }
+          ]
+        },
+        {
+          "title": "Étude de cas : RDF Bachata Fusion, école de danse à Saint-Gall",
+          "blocks": [
+            {
+              "type": "labeled",
+              "label": "Le besoin :",
+              "text": "une école de danse à Saint-Gall voulait un nouveau site pour ses cours, qui donne envie et touche aussi un public non germanophone."
+            },
+            {
+              "type": "labeled",
+              "label": "Ce que j'ai fait :",
+              "text": "un site en trois langues (FR/EN/DE), coloré et simple à parcourir, avec la réservation reliée à EventFrog et à WhatsApp, et un référencement local soigné."
+            },
+            {
+              "type": "labeled",
+              "label": "Le résultat :",
+              "text": "l'école reçoit des demandes de cours par le site."
+            },
+            {
+              "type": "link",
+              "label": "Voir le site : bachata-stgallen.ch",
+              "href": "https://www.bachata-stgallen.ch/fr"
+            },
+            {
+              "type": "review",
+              "text": "He built a new website for my dance classes in Saint-Gallen, and he did a remarkable job!",
+              "lang": "en",
+              "translation": "Il a créé un nouveau site pour mes cours de danse à Saint-Gall, et il a fait un travail remarquable !",
+              "author": "Wilfried Tah, RDF Bachata Fusion",
+              "source": "Avis vérifié sur Malt, 4 nov. 2025"
+            }
+          ]
+        },
+        {
+          "title": "Comment se déroule le projet",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Un premier échange gratuit pour comprendre votre besoin",
+                "Le cahier des charges, le devis et le contrat",
+                "Le démarrage au premier versement, avec un point chaque semaine",
+                "Vous voyez le site avant sa mise en ligne",
+                "La formation pour gérer vos contenus"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "En combien de temps mon site sera-t-il en ligne ?",
+          "a": "3 à 4 semaines pour un site Essentiel, si vos contenus et validations arrivent à temps."
+        },
+        {
+          "q": "Mon site sera-t-il visible sur Google ?",
+          "a": "Il est construit pour : structure propre, rapidité, textes pensés pour votre région. Je vous aide aussi à créer et configurer votre fiche Google (Google Business Profile), si votre activité y a droit : vous recevez vos clients ou vous vous déplacez chez eux."
+        },
+        {
+          "q": "Je peux reprendre mon site actuel ou mon nom de domaine ?",
+          "a": "Oui, si la technique le permet."
+        },
+        {
+          "q": "Que se passe-t-il après la mise en ligne ?",
+          "a": "Le site est à vous ; un bug de mon fait est corrigé gratuitement ; maintenance à 89 CHF/mois si vous le souhaitez."
+        }
+      ],
+      "cta": {
+        "title": "Le premier échange est gratuit.",
+        "button": "Discutons de votre site"
+      }
+    },
+    "apps": {
+      "name": "Application web sur-mesure",
+      "metaTitle": "Application web sur-mesure pour PME suisses, dès 7 900 CHF",
+      "metaDescription": "Plateforme, espace client ou outil métier construit autour de votre façon de travailler, dès 7 900 CHF. Exemple : Zenevents.ch. Premier échange gratuit.",
+      "h1": "Application web sur-mesure pour votre métier",
+      "intro": "Quand un site ne suffit plus, je développe l'outil qui colle à votre façon de travailler : une plateforme de mise en relation, un espace client, un back-office pour votre équipe. Un outil simple démarre à 7 900 CHF ; chaque projet est chiffré après un premier échange gratuit, avec un devis qui détaille chaque ligne et ce qui n'est pas compris.",
+      "minPrice": 7900,
+      "sections": [
+        {
+          "title": "Ce que vous obtenez",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Un outil construit autour de votre métier, pas l'inverse",
+                "Vous gérez contenus et utilisateurs vous-même, sans m'appeler",
+                "Chacun ne voit que ce qui le concerne : clients, équipe, administrateurs",
+                "Connecté à vos outils (e-mail, WhatsApp, Google Drive…)",
+                "Disponible en plusieurs langues et pensé d'abord pour le mobile"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Étude de cas : Zenevents.ch, place de marché événementielle suisse",
+          "blocks": [
+            {
+              "type": "labeled",
+              "label": "Le besoin :",
+              "text": "Kaizen Sàrl voulait un site qui regroupe les devis des prestataires d'événements, partout en Suisse."
+            },
+            {
+              "type": "labeled",
+              "label": "Ce que j'ai fait, seul et de A à Z :"
+            },
+            {
+              "type": "list",
+              "items": [
+                "une demande de devis sans compte : un seul formulaire, et le prestataire la reçoit par e-mail",
+                "une recherche par métier : 44 critères et 320 options, filtres par canton ou budget",
+                "des fiches relues une par une avant publication, sans avis ni chiffre inventé",
+                "une adresse web au nom de chaque prestataire (offert, non demandé)",
+                "4 langues, pensé pour le mobile (Next.js, Supabase)"
+              ]
+            },
+            {
+              "type": "labeled",
+              "label": "Le résultat :",
+              "text": "la plateforme est en ligne sur zenevents.ch."
+            },
+            {
+              "type": "link",
+              "label": "Voir le site : zenevents.ch",
+              "href": "https://zenevents.ch"
+            },
+            {
+              "type": "review",
+              "text": "Le résultat est à la hauteur de ce qu'on avait imaginé ensemble.",
+              "lang": "fr",
+              "author": "Deborah, Kaizen Sàrl",
+              "source": "Avis vérifié sur Malt, 22 août 2026"
+            }
+          ]
+        },
+        {
+          "title": "Combien coûte une application sur-mesure ?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Une application sur-mesure démarre à 7 900 CHF (ou ~1 320 CHF/mois en 6 fois, sans frais). Le prix dépend de ce que l'outil doit faire : un back-office pour votre équipe coûte moins qu'une plateforme avec comptes clients, paiement en ligne ou liaison avec votre CRM. Le devis détaille chaque ligne, après un premier échange gratuit. Et si un site Complet à 3 900 CHF suffit à votre besoin, je vous le dis."
+            }
+          ]
+        },
+        {
+          "title": "Comment se déroule le projet",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Un premier échange gratuit pour comprendre votre besoin",
+                "Le cahier des charges, le devis et le contrat",
+                "Une maquette avant le développement, si vous le souhaitez",
+                "Le démarrage au premier versement, puis une livraison par étapes, avec un point chaque semaine",
+                "Vous testez l'outil avant sa mise en ligne",
+                "La formation, puis une maintenance définie avec vous"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Site ou application : que me faut-il ?",
+          "a": "Un site présente votre activité ; une application fait travailler vos clients ou votre équipe (comptes, demandes, données). Je vous dis franchement ce qui suffit."
+        },
+        {
+          "q": "L'application m'appartient-elle ?",
+          "a": "Oui, comme pour un site : une fois payée, le code est à vous."
+        },
+        {
+          "q": "Combien de temps faut-il ?",
+          "a": "Selon le projet ; je vous annonce le délai au démarrage."
+        },
+        {
+          "q": "Qui s'occupe de la maintenance ?",
+          "a": "Elle est définie avec vous dans le devis."
+        }
+      ],
+      "cta": {
+        "title": "Le premier échange est gratuit.",
+        "button": "Parlons de votre outil"
+      }
+    },
+    "automation": {
+      "name": "Automatisation et IA",
+      "metaTitle": "Automatisation et IA pour PME suisses, dès 990 CHF",
+      "metaDescription": "Devis et relances envoyés tout seuls, assistant IA qui répond à partir de vos documents : des automatisations utiles aux PME suisses, dès 990 CHF.",
+      "h1": "Automatisation et intelligence artificielle pour les PME",
+      "intro": "J'automatise les tâches répétitives des PME et j'intègre l'IA là où elle fait gagner du temps : demandes de devis et confirmations envoyées toutes seules, contenus traduits dans les langues de vos clients, assistant qui répond à partir de vos seuls documents. Une première automatisation démarre à 990 CHF ; on commence par la tâche qui vous coûte le plus de temps.",
+      "minPrice": 990,
+      "sections": [
+        {
+          "title": "Ce que je peux automatiser pour vous",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Confirmations, rappels et demandes de devis envoyés automatiquement",
+                "Vos textes traduits par IA dans les langues de vos clients",
+                "Vos outils reliés entre eux : Google Maps, EventFrog, WhatsApp, Google Drive",
+                "Un assistant IA qui répond à votre équipe ou à vos clients à partir de vos documents validés"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Combien coûte une automatisation ?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Une automatisation démarre à 990 CHF : une tâche répétitive qui se fait toute seule (devis, confirmations ou relances envoyés, e-mails triés). Un assistant IA qui répond à partir de vos documents démarre à 4 900 CHF. Les projets où l'IA agit dans votre CRM, ERP ou facturation sont chiffrés sur devis. Les frais d'utilisation de l'IA (abonnements, API) sont refacturés à prix coûtant et chiffrés dans le devis."
+            }
+          ]
+        },
+        {
+          "title": "Étude de cas : TrustBrain, la mémoire d'entreprise par IA (projet client, Red Friend Co., Ltd.)",
+          "blocks": [
+            {
+              "type": "labeled",
+              "label": "Le problème :",
+              "text": "dans une PME, l'information est éparpillée dans des PDF, des fichiers Word ou Excel et des dossiers partagés ; retrouver la bonne réponse prend du temps."
+            },
+            {
+              "type": "labeled",
+              "label": "Ce que j'ai construit, seul et de A à Z :"
+            },
+            {
+              "type": "list",
+              "items": [
+                "un assistant qui répond uniquement à partir des documents validés de l'entreprise",
+                "chaque réponse cite ses sources : un clic ouvre le document d'origine, à côté du chat",
+                "une base alimentée par PDF (même scannés), Word, Excel, pages web, notes dictées et dossiers Google Drive",
+                "chacun n'interroge que ce qu'il a le droit de voir ; chaque client a sa propre base, hébergée en UE"
+              ]
+            },
+            {
+              "type": "link",
+              "label": "Voir le site : trustbrain.ai",
+              "href": "https://www.trustbrain.ai/"
+            },
+            {
+              "type": "h3",
+              "text": "Autre exemple : Sawadi (en développement)"
+            },
+            {
+              "type": "p",
+              "text": "Un fil d'actualité que l'IA collecte, trie, réécrit et traduit toute seule en français, anglais, thaï et chinois."
+            }
+          ]
+        },
+        {
+          "title": "Données et confidentialité",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Vos données restent les vôtres. Pour les entreprises suisses, l'hébergement des données en Suisse est possible (nLPD) ; TrustBrain, lui, est hébergé en UE."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "L'IA va-t-elle inventer des réponses ?",
+          "a": "L'assistant ne répond qu'à partir de vos documents et cite toujours sa source."
+        },
+        {
+          "q": "Faut-il changer mes outils ?",
+          "a": "Non, j'automatise autour de ceux que vous utilisez déjà."
+        },
+        {
+          "q": "Combien ça coûte ?",
+          "a": "Une automatisation démarre à 990 CHF, un assistant IA sur vos documents à 4 900 CHF. Le prix exact est fixé dans le devis, après un premier échange gratuit."
+        }
+      ],
+      "cta": {
+        "title": "Quelle tâche voulez-vous ne plus faire ?",
+        "button": "Parlons-en"
+      }
+    }
+  }
+}

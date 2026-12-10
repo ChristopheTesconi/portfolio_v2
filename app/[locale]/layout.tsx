@@ -141,10 +141,9 @@ function buildJsonLd(locale: Locale) {
         telephone: CONTACT.phone,
         priceRange: fr ? "Dès 1 990 CHF" : "From CHF 1,990",
         currenciesAccepted: "CHF, EUR",
+        // Ville et pays seulement : l'adresse est un domicile, travail 100 % à distance.
         address: {
           "@type": "PostalAddress",
-          streetAddress: "68 rue de Meyrin",
-          postalCode: "01210",
           addressLocality: "Ferney-Voltaire",
           addressCountry: "FR",
         },

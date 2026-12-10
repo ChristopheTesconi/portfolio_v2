@@ -141,3 +141,18 @@
     font-size: 0.95rem;
   }
 }
+
+/* Lien vers la page détaillée du service */
+.learnMore {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: rgb(165, 180, 252);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.learnMore:hover {
+  color: white;
+}

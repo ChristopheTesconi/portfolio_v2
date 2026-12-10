@@ -1,0 +1,329 @@
+{
+  "common": {
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "faqTitle": "Frequently asked questions",
+    "otherServicesTitle": "My other services"
+  },
+  "pages": {
+    "websites": {
+      "name": "Website design",
+      "metaTitle": "Website design for Swiss SMEs, from CHF 1,990",
+      "metaDescription": "Business or multilingual FR/EN/DE website for Swiss SMEs: designed around your brand, visible on Google, live in 3 to 4 weeks. The site and code are yours.",
+      "h1": "Website design for Swiss SMEs",
+      "intro": "I build professional websites for SMEs in French-speaking Switzerland and across the whole country. An Essential website starts at CHF 1,990 and goes live in 3 to 4 weeks; a multilingual Complete website (French, English, German) starts at CHF 3,900. Once paid for, the website, the code and the domain name belong to you.",
+      "minPrice": 1990,
+      "sections": [
+        {
+          "title": "What you get",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A website that reflects your business, easy to read on phone and computer",
+                "Built to be found on Google in your region",
+                "In several languages if your customers speak French, German or English",
+                "Online booking, WhatsApp or a quote form, depending on your business",
+                "Training so you can update your content yourself"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How much does a website cost?",
+          "blocks": [
+            { "type": "pricing" },
+            {
+              "type": "p",
+              "text": "Pay in 2 to 6 installments with no fees, in CHF or EUR. Hosting and domain name are included for the first year."
+            },
+            {
+              "type": "homeLink",
+              "hash": "tarifs",
+              "label": "See all prices and the maintenance plan"
+            }
+          ]
+        },
+        {
+          "title": "Case study: RDF Bachata Fusion, a dance school in St. Gallen",
+          "blocks": [
+            {
+              "type": "labeled",
+              "label": "The need:",
+              "text": "a dance school in St. Gallen wanted a new website for its classes, one that makes people want to come and also reaches people who don't speak German."
+            },
+            {
+              "type": "labeled",
+              "label": "What I did:",
+              "text": "a website in three languages (FR/EN/DE), colorful and easy to browse, with booking linked to EventFrog and WhatsApp, and careful local SEO."
+            },
+            {
+              "type": "labeled",
+              "label": "The result:",
+              "text": "the school receives class enquiries through the website."
+            },
+            {
+              "type": "link",
+              "label": "See the website: bachata-stgallen.ch",
+              "href": "https://www.bachata-stgallen.ch/"
+            },
+            {
+              "type": "review",
+              "text": "He built a new website for my dance classes in Saint-Gallen, and he did a remarkable job!",
+              "lang": "en",
+              "author": "Wilfried Tah, RDF Bachata Fusion",
+              "source": "Verified review on Malt, Nov 4, 2025"
+            }
+          ]
+        },
+        {
+          "title": "How the project works",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "A free first conversation to understand your needs",
+                "The specifications, the quote and the contract",
+                "Work starts with the first payment, with a check-in every week",
+                "You see the website before it goes live",
+                "Training to manage your content"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "How soon will my website be online?",
+          "a": "3 to 4 weeks for an Essential website, provided your content and approvals arrive on time."
+        },
+        {
+          "q": "Will my website be visible on Google?",
+          "a": "It is built for it: clean structure, speed, and copy written for your region. I can also help you create and set up your Google listing (Google Business Profile), if your business qualifies: you receive customers or travel to them."
+        },
+        {
+          "q": "Can I keep my current website or domain name?",
+          "a": "Yes, if the technology allows it."
+        },
+        {
+          "q": "What happens after launch?",
+          "a": "The website is yours; a bug caused by my work is fixed free of charge; maintenance is available at CHF 89/month if you want it."
+        }
+      ],
+      "cta": {
+        "title": "The first conversation is free.",
+        "button": "Let's talk about your website"
+      }
+    },
+    "apps": {
+      "name": "Custom web application",
+      "metaTitle": "Custom web application for Swiss SMEs, from CHF 7,900",
+      "metaDescription": "Platform, client portal or business tool built around the way you work, from CHF 7,900. Example: Zenevents.ch. Free first conversation.",
+      "h1": "A custom web application for your business",
+      "intro": "When a website is no longer enough, I build the tool that fits the way you work: a matchmaking platform, a client portal, a back office for your team. A simple tool starts at CHF 7,900; every project is priced after a free first conversation, with a quote that details each line and what is not included.",
+      "minPrice": 7900,
+      "sections": [
+        {
+          "title": "What you get",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "A tool built around your business, not the other way round",
+                "You manage content and users yourself, without calling me",
+                "Everyone only sees what concerns them: clients, team, administrators",
+                "Connected to your tools (email, WhatsApp, Google Drive…)",
+                "Available in several languages and designed mobile-first"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Case study: Zenevents.ch, a Swiss event marketplace",
+          "blocks": [
+            {
+              "type": "labeled",
+              "label": "The need:",
+              "text": "Kaizen Sàrl wanted a website that gathers quotes from event service providers across Switzerland."
+            },
+            {
+              "type": "labeled",
+              "label": "What I did, alone and from start to finish:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "quote requests without an account: a single form, and the provider receives it by email",
+                "search by trade: 44 criteria and 320 options, with filters by canton or budget",
+                "listings reviewed one by one before publication, with no invented reviews or figures",
+                "a web address in each provider's name (offered, not requested)",
+                "4 languages, designed for mobile (Next.js, Supabase)"
+              ]
+            },
+            {
+              "type": "labeled",
+              "label": "The result:",
+              "text": "the platform is live at zenevents.ch."
+            },
+            {
+              "type": "link",
+              "label": "See the website: zenevents.ch",
+              "href": "https://zenevents.ch"
+            },
+            {
+              "type": "review",
+              "text": "Le résultat est à la hauteur de ce qu'on avait imaginé ensemble.",
+              "lang": "fr",
+              "translation": "The result lives up to what we had imagined together.",
+              "author": "Deborah, Kaizen Sàrl",
+              "source": "Verified review on Malt, Aug 22, 2026"
+            }
+          ]
+        },
+        {
+          "title": "How much does a custom application cost?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A custom application starts at CHF 7,900 (or ~CHF 1,320/month over 6 months, with no fees). The price depends on what the tool has to do: a back office for your team costs less than a platform with client accounts, online payment or a link to your CRM. The quote details every line, after a free first conversation. And if a Complete website at CHF 3,900 meets your needs, I'll tell you."
+            }
+          ]
+        },
+        {
+          "title": "How the project works",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "A free first conversation to understand your needs",
+                "The specifications, the quote and the contract",
+                "A mockup before development, if you wish",
+                "Work starts with the first payment, then delivery in stages, with a check-in every week",
+                "You test the tool before it goes live",
+                "Training, then maintenance agreed with you"
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Website or application: which do I need?",
+          "a": "A website presents your business; an application puts your clients or your team to work (accounts, requests, data). I'll tell you honestly what is enough."
+        },
+        {
+          "q": "Do I own the application?",
+          "a": "Yes, just like a website: once paid for, the code is yours."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "It depends on the project; I give you the timeline at the start."
+        },
+        {
+          "q": "Who takes care of maintenance?",
+          "a": "It is agreed with you in the quote."
+        }
+      ],
+      "cta": {
+        "title": "The first conversation is free.",
+        "button": "Let's talk about your tool"
+      }
+    },
+    "automation": {
+      "name": "Automation and AI",
+      "metaTitle": "Automation and AI for Swiss SMEs, from CHF 990",
+      "metaDescription": "Quotes and reminders sent automatically, an AI assistant that answers from your documents: useful automations for Swiss SMEs, from CHF 990.",
+      "h1": "Automation and artificial intelligence for SMEs",
+      "intro": "I automate the repetitive tasks of SMEs and bring in AI where it saves time: quote requests and confirmations sent automatically, content translated into your customers' languages, an assistant that answers from your documents only. A first automation starts at CHF 990; we start with the task that costs you the most time.",
+      "minPrice": 990,
+      "sections": [
+        {
+          "title": "What I can automate for you",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Confirmations, reminders and quote requests sent automatically",
+                "Your texts translated by AI into your customers' languages",
+                "Your tools connected to each other: Google Maps, EventFrog, WhatsApp, Google Drive",
+                "An AI assistant that answers your team or your customers from your approved documents"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How much does automation cost?",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "An automation starts at CHF 990: a repetitive task that runs on its own (quotes, confirmations or reminders sent, emails sorted). An AI assistant that answers from your documents starts at CHF 4,900. Projects where AI acts in your CRM, ERP or invoicing are priced on quote. AI usage costs (subscriptions, APIs) are passed on at cost and itemized in the quote."
+            }
+          ]
+        },
+        {
+          "title": "Case study: TrustBrain, AI-powered company memory (client project, Red Friend Co., Ltd.)",
+          "blocks": [
+            {
+              "type": "labeled",
+              "label": "The problem:",
+              "text": "in an SME, information is scattered across PDFs, Word or Excel files and shared folders; finding the right answer takes time."
+            },
+            {
+              "type": "labeled",
+              "label": "What I built, alone and from start to finish:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "an assistant that answers only from the company's approved documents",
+                "every answer cites its sources: one click opens the original document, next to the chat",
+                "a knowledge base fed by PDFs (even scanned), Word, Excel, web pages, dictated notes and Google Drive folders",
+                "everyone only queries what they are allowed to see; each client has its own base, hosted in the EU"
+              ]
+            },
+            {
+              "type": "link",
+              "label": "See the website: trustbrain.ai",
+              "href": "https://www.trustbrain.ai/"
+            },
+            {
+              "type": "h3",
+              "text": "Another example: Sawadi (in development)"
+            },
+            {
+              "type": "p",
+              "text": "A news feed that AI collects, sorts, rewrites and translates on its own into French, English, Thai and Chinese."
+            }
+          ]
+        },
+        {
+          "title": "Data and privacy",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Your data stays yours. For Swiss companies, data can be hosted in Switzerland (Swiss FADP); TrustBrain itself is hosted in the EU."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Will the AI make up answers?",
+          "a": "The assistant only answers from your documents and always cites its source."
+        },
+        {
+          "q": "Do I need to change my tools?",
+          "a": "No, I automate around the ones you already use."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "An automation starts at CHF 990, an AI assistant on your documents at CHF 4,900. The exact price is set in the quote, after a free first conversation."
+        }
+      ],
+      "cta": {
+        "title": "Which task would you like to stop doing?",
+        "button": "Let's talk about it"
+      }
+    }
+  }
+}

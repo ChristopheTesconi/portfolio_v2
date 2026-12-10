@@ -34,7 +34,9 @@
           "Built to be found on Google in your area",
           "Once paid, it is all yours: the website, the code and the domain name",
           "Example: the RDF Bachata Fusion dance school, in three languages, with online booking"
-        ]
+        ],
+        "page": "websites",
+        "linkLabel": "Website design: details and pricing"
       },
       {
         "title": "Custom applications for your business",
@@ -44,7 +46,9 @@
           "You manage content and users yourself, without calling me",
           "Everyone sees only what concerns them: customers, team, administrators",
           "Live example: Zenevents.ch, a Swiss marketplace"
-        ]
+        ],
+        "page": "apps",
+        "linkLabel": "Custom web application: details and pricing"
       },
       {
         "title": "Automation & AI integrations",
@@ -54,7 +58,9 @@
           "Your texts translated by AI into your customers' languages",
           "Connected to your tools: Google Maps, EventFrog, WhatsApp, Google Drive",
           "Example: TrustBrain, the AI assistant that answers from your documents alone"
-        ]
+        ],
+        "page": "automation",
+        "linkLabel": "Automation and AI: details and pricing"
       }
     ]
   },

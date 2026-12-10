@@ -34,7 +34,9 @@
           "Construit pour être trouvé sur Google dans votre région",
           "Une fois payé, tout est à vous : le site, le code et le nom de domaine",
           "Exemple : l'école RDF Bachata Fusion, en trois langues, avec réservation en ligne"
-        ]
+        ],
+        "page": "websites",
+        "linkLabel": "Création de site internet : détails et prix"
       },
       {
         "title": "Applications sur-mesure pour votre métier",
@@ -44,7 +46,9 @@
           "Vous gérez contenus et utilisateurs vous-même, sans m'appeler",
           "Chacun ne voit que ce qui le concerne : clients, équipe, administrateurs",
           "Exemple en ligne : Zenevents.ch, une place de marché suisse"
-        ]
+        ],
+        "page": "apps",
+        "linkLabel": "Application web sur-mesure : détails et prix"
       },
       {
         "title": "Automatisation & intégrations IA",
@@ -54,7 +58,9 @@
           "Vos textes traduits par IA dans les langues de vos clients",
           "Relié à vos outils : Google Maps, EventFrog, WhatsApp, Google Drive",
           "Exemple : TrustBrain, l'assistant IA qui répond à partir de vos seuls documents"
-        ]
+        ],
+        "page": "automation",
+        "linkLabel": "Automatisation et IA : détails et prix"
       }
     ]
   },

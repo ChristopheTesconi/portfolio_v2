@@ -5,6 +5,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { SERVICE_PATHS, type ServiceId } from "@/lib/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useIsMounted } from "@/hooks/useIsMounted";
 import {
@@ -21,6 +22,8 @@ interface Service {
   title: string;
   icon: string;
   description: string[];
+  page: string;
+  linkLabel: string;
 }
 
 export default function Services() {
@@ -80,6 +83,7 @@ export default function Services() {
             >
               <ServiceCard
                 service={service}
+                href={`/${currentLocale}${SERVICE_PATHS[service.page as ServiceId][currentLocale]}`}
                 isOpen={openIndex === index}
                 onToggle={() => toggle(index)}
               />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Link from "next/link";
 import LinkedText from "@/components/shared/LinkedText/LinkedText";
 import styles from "./ServiceCard.module.css";
 
@@ -8,16 +9,19 @@ interface Service {
   title: string;
   icon: string;
   description: string[];
+  linkLabel: string;
 }
 
 interface ServiceCardProps {
   service: Service;
+  href: string;
   isOpen: boolean;
   onToggle: () => void;
 }
 
 export default function ServiceCard({
   service,
+  href,
   isOpen,
   onToggle,
 }: ServiceCardProps) {
@@ -66,6 +70,9 @@ export default function ServiceCard({
               </li>
             ))}
           </ul>
+          <Link href={href} className={styles.learnMore}>
+            {service.linkLabel} →
+          </Link>
         </div>
       </div>
     </article>

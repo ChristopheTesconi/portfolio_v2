@@ -19,6 +19,31 @@ export const LEGAL_PATHS: Record<Locale, string> = {
   en: "/legal-notice",
 };
 
+// Pages services : une page par besoin client, avec un slug par langue.
+export type ServiceId = "websites" | "apps" | "automation";
+
+export const SERVICE_PATHS: Record<ServiceId, Record<Locale, string>> = {
+  websites: { fr: "/creation-site-internet", en: "/website-design" },
+  apps: { fr: "/application-web-sur-mesure", en: "/custom-web-application" },
+  automation: { fr: "/automatisation-ia-pme", en: "/ai-automation" },
+};
+
+export const SERVICE_IDS = Object.keys(SERVICE_PATHS) as ServiceId[];
+
+// Retrouve la page service à partir de son slug dans une langue donnée.
+export function serviceIdFromSlug(
+  locale: Locale,
+  slug: string,
+): ServiceId | undefined {
+  return SERVICE_IDS.find((id) => SERVICE_PATHS[id][locale] === `/${slug}`);
+}
+
+// Toutes les pages dont le slug change selon la langue.
+const TRANSLATED_PATHS: Record<Locale, string>[] = [
+  LEGAL_PATHS,
+  ...Object.values(SERVICE_PATHS),
+];
+
 // Chemin équivalent dans l'autre langue (ex. /fr/mentions-legales -> /en/legal-notice).
 export function switchLocalePath(
   pathname: string,
@@ -26,7 +51,8 @@ export function switchLocalePath(
   to: Locale,
 ): string {
   const rest = pathname.replace(new RegExp(`^/${from}(?=/|$)`), "");
-  if (rest === LEGAL_PATHS[from]) return `/${to}${LEGAL_PATHS[to]}`;
+  const translated = TRANSLATED_PATHS.find((paths) => paths[from] === rest);
+  if (translated) return `/${to}${translated[to]}`;
   return `/${to}${rest === "/" ? "" : rest}`;
 }
 
