@@ -190,7 +190,7 @@ Deux niveaux de layout imbriqués : `app/layout.tsx` (racine minimale, globals.c
 - **Interface `Package`** (forfait tarifaire) redéfinie séparément dans `Pricing.tsx` et `PricingCard.tsx`.
 - **Données structurées** : centralisées dans `app/[locale]/layout.tsx` (un seul graphe) ; les composants n'injectent plus de JSON-LD ni de microdonnées.
 - **Mécanisme `shouldAnimate = isMounted && !reducedMotion` + fonctions `fadeUp`/`fadeFromLeft`/`fadeFromRight`** : le même triplet de valeurs d'easing/durée/translation (`lib/animations.ts`) et la même forme de fonction `fadeUp(delay)` sont réécrits localement dans chaque section (`Home`, `Services`, `Projects`, `About`, `Pricing`, `Testimonials`, `Contact`, `LegalNotice`) plutôt que factorisés en un hook ou composant wrapper commun.
-- **`public/og-image.jpg`** et **`public/og-image copie.jpg`** : deux fichiers de taille identique (52757 octets), probable copie de sauvegarde laissée dans les assets publics.
+- **`public/og-image-fr.jpg`** et **`public/og-image-en.jpg`** : images de partage (Open Graph, 1200 × 630) par langue, déclarées dans `OG_IMAGES` (`lib/site.ts`). **`public/og-image copie.jpg`** : ancienne image de partage (52757 octets), copie de sauvegarde laissée dans les assets publics, non référencée.
 - **Dépendance `resend`** déclarée dans `package.json` sans aucun import dans le code (l'envoi d'e-mail réel passe par `nodemailer`).
 - **Dépendance `next-intl`** déclarée dans `package.json` sans aucun import dans le code (l'i18n réelle est faite main via `middleware.ts` + `lib/i18n.ts`).
 

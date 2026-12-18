@@ -71,7 +71,7 @@ export function buildAlternates(locale: Locale, paths: Record<Locale, string>) {
 
 // Image de partage (LinkedIn, WhatsApp, etc.) : une par langue, 1200 × 630.
 export const OG_IMAGES: Record<Locale, string> = {
-  fr: "/og-image.jpg",
+  fr: "/og-image-fr.jpg",
   en: "/og-image-en.jpg",
 };
 
