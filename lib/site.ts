@@ -69,6 +69,12 @@ export function buildAlternates(locale: Locale, paths: Record<Locale, string>) {
   };
 }
 
+// Image de partage (LinkedIn, WhatsApp, etc.) : une par langue, 1200 × 630.
+export const OG_IMAGES: Record<Locale, string> = {
+  fr: "/og-image.jpg",
+  en: "/og-image-en.jpg",
+};
+
 // Open Graph commun (partage LinkedIn, WhatsApp, etc.), adapté à chaque page.
 export function buildOpenGraph(
   locale: Locale,
@@ -84,7 +90,7 @@ export function buildOpenGraph(
     url: page.url,
     images: [
       {
-        url: "/og-image.jpg",
+        url: OG_IMAGES[locale],
         width: 1200,
         height: 630,
         alt: page.title,

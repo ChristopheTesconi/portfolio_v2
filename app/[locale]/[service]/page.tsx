@@ -11,6 +11,7 @@ import {
   serviceIdFromSlug,
   buildAlternates,
   buildOpenGraph,
+  OG_IMAGES,
   type ServiceId,
 } from "@/lib/site";
 
@@ -67,7 +68,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: page.metaTitle,
       description: page.metaDescription,
-      images: ["/og-image.jpg"],
+      images: [OG_IMAGES[locale]],
     },
   };
 }
