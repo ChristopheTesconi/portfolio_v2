@@ -9,19 +9,18 @@
     "faq": "FAQ"
   },
   "seo": {
-    "title": "Création de sites web pour PME suisses | Christophe Tesconi",
-    "description": "Sites web et applications sur-mesure pour PME suisses, dès 1 990 CHF. Développeur freelance près de Genève, ancien chef formé chez Alain Ducasse.",
+    "title": "Sites web, applications et IA pour PME suisses | Christophe Tesconi",
+    "description": "Sites web, applications et automatisations IA sur-mesure pour PME suisses. Développeur freelance près de Genève, ancien chef formé chez Alain Ducasse.",
     "jobTitle": "Développeur web freelance",
     "legalTitle": "Mentions légales",
     "legalDescription": "Mentions légales de Christophe Tesconi, développeur web freelance : éditeur, SIRET, hébergement et protection des données.",
     "projectPreview": "aperçu du projet"
   },
-  "titleFreelance": "Sites web et applications sur-mesure pour les PME suisses",
-  "titleHighlight": "sur-mesure",
+  "titleFreelance": "Sites web, applications et IA sur-mesure pour PME suisses",
+  "titleHighlight": "IA",
   "introSignature": "Christophe Tesconi, développeur web freelance",
-  "introText": "Je crée des sites web et des applications pour les PME partout en Suisse. Ancien chef cuisinier, j'y applique l'exigence d'une cuisine étoilée.",
+  "introText": "Je crée des sites web, des applications et des automatisations pour les PME suisses. Ancien chef, j'y apporte l'exigence d'une cuisine étoilée.",
   "contactCTA": "Un projet ? Écrivez-moi",
-  "message": "Un site ne sert pas qu'à exister en ligne, c'est un véritable pont vers vos clients. Grâce à une expérience claire, simple et fluide, je vous aide à créer un lien fort et durable avec eux.",
   "services": {
     "title": "Ce que je vous apporte",
     "cta": "Discutons de votre projet",
@@ -85,7 +84,7 @@
         "title": "Une relation humaine",
         "content": [
           "Je crois au respect mutuel, à la confiance et à la transparence : c'est aussi ce qui m'intéresse dans le bouddhisme.",
-          "Un seul interlocuteur, moi. Et tous mes clients travaillent encore avec moi aujourd'hui."
+          "Un seul interlocuteur, moi, du premier échange à la maintenance. Je ne sous-traite rien."
         ]
       },
       {
@@ -158,6 +157,19 @@
         "Hébergement inclus"
       ]
     },
+    "automation": {
+      "name": "Automatisation & suivi",
+      "tagline": "Quelle tâche voulez-vous ne plus faire ?",
+      "priceNote": "À partir de",
+      "price": "990 CHF",
+      "followUp": "puis suivi dès 89 CHF/mois ou 890 CHF/an",
+      "features": [
+        "Surveillance et correction des erreurs",
+        "Adaptation si une API ou l'IA change",
+        "Petits ajustements : 30 min/mois",
+        "Hébergement et récap mensuel inclus"
+      ]
+    },
     "notes": [
       "Paiement en CHF ou EUR, en 2 à 6 fois sans frais selon le projet",
       "Un bug de mon fait est corrigé gratuitement",
@@ -192,7 +204,7 @@
       },
       {
         "question": "Que se passe-t-il après la mise en ligne ?",
-        "answer": "Une fois le projet payé, le site, le code et le nom de domaine sont à vous. Un bug qui vient de mon travail, je le corrige gratuitement. Pour le reste, vous choisissez : maintenance à 89 CHF/mois ou prix à la tâche."
+        "answer": "Une fois le projet payé, le code et le nom de domaine sont à vous ; un bug de mon fait est corrigé gratuitement. Puis, au choix : maintenance du site ou suivi de l'automatisation dès 89 CHF/mois, ou prix à la tâche."
       }
     ]
   },
@@ -205,7 +217,7 @@
       "email": "Email",
       "emailPlaceholder": "votre.email@exemple.ch",
       "message": "Message",
-      "messagePlaceholder": "Bonjour, je souhaite discuter d'un projet de [site vitrine / site pro / application]. Pouvez-vous me recontacter ?",
+      "messagePlaceholder": "Bonjour, je souhaite discuter d'un projet de [site vitrine / site pro / application / automatisation]. Pouvez-vous me recontacter ?",
       "submit": "Envoyer ma demande",
       "sending": "Envoi en cours...",
       "success": "Merci ! Votre message a été envoyé. Je vous réponds sous 24h.",

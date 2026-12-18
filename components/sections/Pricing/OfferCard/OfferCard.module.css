@@ -1,0 +1,105 @@
+/* OfferCard.module.css */
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(165, 180, 252, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.header {
+  flex-shrink: 0;
+  text-align: center;
+  min-width: 200px;
+}
+
+.name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgb(165, 180, 252);
+  margin-bottom: 0.75rem;
+}
+
+.pricing {
+  margin-bottom: 0.25rem;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+}
+
+.period {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.subline {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+.highlight {
+  color: rgb(134, 239, 172);
+  font-weight: 600;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.features li {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.5;
+}
+
+.features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: rgb(165, 180, 252);
+  font-weight: bold;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgb(200, 200, 255);
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+
+.priceNote {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.1rem;
+}
+
+@media (max-width: 767px) {
+  .card {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .header {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .features li {
+    text-align: left;
+  }
+}

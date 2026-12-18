@@ -9,19 +9,18 @@
     "faq": "FAQ"
   },
   "seo": {
-    "title": "Freelance Web Developer for Swiss SMEs | Christophe Tesconi",
-    "description": "Custom websites and web apps for Swiss SMEs, from CHF 1,990. Freelance developer near Geneva, a former chef trained at Alain Ducasse.",
+    "title": "Websites, Apps and AI for Swiss SMEs | Christophe Tesconi",
+    "description": "Custom websites, web apps and AI automations for Swiss SMEs. Freelance developer near Geneva, a former chef trained at Alain Ducasse.",
     "jobTitle": "Freelance web developer",
     "legalTitle": "Legal notice",
     "legalDescription": "Legal notice of Christophe Tesconi, freelance web developer: publisher, SIRET number, hosting and data protection.",
     "projectPreview": "project preview"
   },
-  "titleFreelance": "Custom websites and applications for Swiss SMEs",
-  "titleHighlight": "Custom",
+  "titleFreelance": "Websites, web apps and custom AI for Swiss SMEs",
+  "titleHighlight": "AI",
   "introSignature": "Christophe Tesconi, freelance web developer",
-  "introText": "I build websites and applications for SMEs in every region of Switzerland. A former professional chef, I bring the same precision as a starred kitchen.",
+  "introText": "I build websites, applications and automations for SMEs in every region of Switzerland. A former chef, I bring the same precision as a starred kitchen.",
   "contactCTA": "Got a project? Write to me",
-  "message": "A website is more than just existing online — it's a true bridge to your customers. Through clear, simple, and smooth experiences, I help you build a strong and lasting connection with them.",
   "services": {
     "title": "What I bring you",
     "cta": "Let's discuss your project",
@@ -85,7 +84,7 @@
         "title": "A human relationship",
         "content": [
           "I believe in mutual respect, in trust and in transparency: these are also the things I find interesting in Buddhism.",
-          "Your single point of contact: me. And all of my clients are still working with me today."
+          "Your sole point of contact: me, from our first call to maintenance. I never subcontract."
         ]
       },
       {
@@ -158,6 +157,19 @@
         "Hosting included"
       ]
     },
+    "automation": {
+      "name": "Automation & care plan",
+      "tagline": "Which task would you like to stop doing?",
+      "priceNote": "Starting from",
+      "price": "CHF 990",
+      "followUp": "then care plan from CHF 89/month or CHF 890/year",
+      "features": [
+        "Monitoring and error fixes",
+        "Updates when an API or AI model changes",
+        "Small tweaks: 30 min/month",
+        "Hosting and monthly report included"
+      ]
+    },
     "notes": [
       "Payment in CHF or EUR, in 2 to 6 installments with no fees, depending on the project",
       "A bug caused by my work is fixed free of charge",
@@ -192,7 +204,7 @@
       },
       {
         "question": "What happens after launch?",
-        "answer": "Once the project is paid for, the website, the code and the domain name are yours. A bug that comes from my work, I fix at no charge. For everything else, you choose: maintenance at CHF 89/month or a price per task."
+        "answer": "Once the project is paid for, the code and the domain name are yours; a bug from my work is fixed at no charge. Then you choose: website maintenance or an automation care plan from CHF 89/month, or a price per task."
       }
     ]
   },
@@ -205,7 +217,7 @@
       "email": "Email",
       "emailPlaceholder": "your.email@example.com",
       "message": "Message",
-      "messagePlaceholder": "Hello, I would like to discuss a project for [showcase site / pro site / application]. Can you contact me back?",
+      "messagePlaceholder": "Hello, I would like to discuss a project for [showcase site / pro site / application / automation]. Can you contact me back?",
       "submit": "Send my request",
       "sending": "Sending...",
       "success": "Thank you! Your message has been sent. I'll reply within 24h.",

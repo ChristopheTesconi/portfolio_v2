@@ -14,6 +14,7 @@ import {
   VIEWPORT_CONFIG,
 } from "@/lib/animations";
 import PricingCard from "./Pricingcard/PricingCard";
+import OfferCard from "./OfferCard/OfferCard";
 import styles from "./Pricing.module.css";
 
 interface Package {
@@ -31,6 +32,15 @@ interface Maintenance {
   period: string;
   annualPrice: string;
   annualSaving: string;
+  features: string[];
+}
+
+interface Automation {
+  name: string;
+  tagline: string;
+  priceNote: string;
+  price: string;
+  followUp: string;
   features: string[];
 }
 
@@ -68,6 +78,8 @@ export default function Pricing() {
       : {};
 
   const maintenance: Maintenance | undefined = t.pricing.maintenance;
+  const automation: Automation | undefined = t.pricing.automation;
+  const offersDelay = STAGGER_DELAY * t.pricing.packages.length;
 
   return (
     <>
@@ -93,43 +105,44 @@ export default function Pricing() {
           ))}
         </div>
 
-        {maintenance && (
-          <motion.div
-            key={shouldAnimate ? "maint-a" : "maint-s"}
-            className={styles.maintenanceContainer}
-            {...fadeUp(STAGGER_DELAY * t.pricing.packages.length)}
-          >
-            <div className={styles.maintenanceCard}>
-              <div className={styles.maintenanceHeader}>
-                <h3 className={styles.maintenanceName}>{maintenance.name}</h3>
-                <div className={styles.maintenancePricing}>
-                  <span className={styles.maintenancePrice}>
-                    {maintenance.price}
-                  </span>
-                  <span className={styles.maintenancePeriod}>
-                    {maintenance.period}
-                  </span>
-                </div>
-                <p className={styles.maintenanceAnnual}>
-                  {maintenance.annualPrice}{" "}
-                  <span className={styles.maintenanceSaving}>
-                    ({maintenance.annualSaving})
-                  </span>
-                </p>
-              </div>
-              <ul className={styles.maintenanceFeatures}>
-                {maintenance.features.map((feature: string, index: number) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
+        <div className={styles.offersContainer}>
+          {maintenance && (
+            <motion.div
+              key={shouldAnimate ? "maint-a" : "maint-s"}
+              {...fadeUp(offersDelay)}
+            >
+              <OfferCard
+                name={maintenance.name}
+                price={maintenance.price}
+                period={maintenance.period}
+                subline={maintenance.annualPrice}
+                highlight={maintenance.annualSaving}
+                features={maintenance.features}
+              />
+            </motion.div>
+          )}
+
+          {automation && (
+            <motion.div
+              key={shouldAnimate ? "auto-a" : "auto-s"}
+              {...fadeUp(offersDelay + STAGGER_DELAY)}
+            >
+              <OfferCard
+                name={automation.name}
+                tagline={automation.tagline}
+                priceNote={automation.priceNote}
+                price={automation.price}
+                subline={automation.followUp}
+                features={automation.features}
+              />
+            </motion.div>
+          )}
+        </div>
 
         <motion.ul
           key={shouldAnimate ? "notes-a" : "notes-s"}
           className={styles.notes}
-          {...fadeUp(STAGGER_DELAY * (t.pricing.packages.length + 1))}
+          {...fadeUp(STAGGER_DELAY * (t.pricing.packages.length + 2))}
         >
           {t.pricing.notes.map((note: string, index: number) => (
             <li key={index}>{note}</li>
@@ -138,7 +151,7 @@ export default function Pricing() {
 
         <motion.div
           key={shouldAnimate ? "cta-a" : "cta-s"}
-          {...fadeUp(STAGGER_DELAY * (t.pricing.packages.length + 2))}
+          {...fadeUp(STAGGER_DELAY * (t.pricing.packages.length + 3))}
         >
           <button onClick={scrollToContact} className={styles.cta}>
             {t.pricing.cta}

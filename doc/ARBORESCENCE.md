@@ -53,8 +53,9 @@ Constats faits uniquement sur la base de `package.json`, `tsconfig.json`, `eslin
 │       │   └── ProjectCard/          Sous-composant carte individuelle
 │       ├── About/                Section "Pourquoi moi" (photo + 4 cartes accordéon, `id` `apropos` conservé)
 │       │   └── AboutCard/            Sous-composant carte individuelle
-│       ├── Pricing/              Section tarifs (grille de forfaits + maintenance)
-│       │   └── Pricingcard/          Sous-composant carte tarif (nom en minuscule, seule exception de casse du repo)
+│       ├── Pricing/              Section tarifs (grille de forfaits + cartes Maintenance et Automatisation & suivi)
+│       │   ├── Pricingcard/          Sous-composant carte tarif (nom en minuscule, seule exception de casse du repo)
+│       │   └── OfferCard/            Sous-composant carte d'offre (Maintenance, Automatisation & suivi)
 │       ├── Faq/                  Section FAQ (6 questions en accordéon + CTA vers le contact)
 │       │   └── FaqCard/              Sous-composant carte question/réponse
 │       ├── Testimonials/         Section témoignages clients
@@ -91,7 +92,8 @@ Convention de lecture : "Consomme" liste uniquement les hooks personnalisés, fi
 | `components/sections/Projects/projectsData.ts` | Adaptateur qui transforme les données JSON de `locales/projects/*.json` en objets typés `Project`. | `lib/i18n.ts` (`getProjectsData`, type `Locale`) |
 | `components/sections/About/About.tsx` | Section "Pourquoi moi" (`id` `apropos` conservé, première carte ouverte au chargement) : photo + liste de cartes accordéon générées depuis le dictionnaire de traduction. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `About.module.css`, composant `AboutCard` |
 | `components/sections/About/AboutCard/AboutCard.tsx` | Carte accordéon d'une sous-section "Pourquoi moi" (même mécanique d'ouverture que `ServiceCard`/`ProjectCard`). | `AboutCard.module.css` |
-| `components/sections/Pricing/Pricing.tsx` | Grille de forfaits tarifaires + carte de maintenance optionnelle. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Pricing.module.css`, composant `PricingCard` |
+| `components/sections/Pricing/Pricing.tsx` | Grille de forfaits tarifaires + cartes Maintenance et Automatisation & suivi. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Pricing.module.css`, composants `PricingCard` et `OfferCard` |
+| `components/sections/Pricing/OfferCard/OfferCard.tsx` | Carte d'une offre (nom, accroche optionnelle, prix, ligne sous le prix, liste d'inclus) ; utilisée pour la Maintenance et l'Automatisation & suivi. | `OfferCard.module.css` |
 | `components/sections/Pricing/Pricingcard/PricingCard.tsx` | Carte d'un forfait tarifaire unique (nom, prix, features), pas d'accordéon contrairement aux autres cartes du repo. | `PricingCard.module.css` |
 | `components/sections/Faq/Faq.tsx` | Section FAQ : liste de cartes accordéon (première ouverte) générées depuis `faq.items`, puis bouton vers le contact ; pas de données structurées. | `hooks/useReducedMotion.ts`, `hooks/useIsMounted.ts`, `lib/animations.ts`, `lib/i18n.ts` (`getDictionary`), `Faq.module.css`, `faq.types.ts`, composant `FaqCard` |
 | `components/sections/Faq/FaqCard/FaqCard.tsx` | Carte accordéon d'une question/réponse (même mécanique d'ouverture que `AboutCard`). | `FaqCard.module.css`, `faq.types.ts` |

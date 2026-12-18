@@ -248,6 +248,18 @@
                 "Vos outils reliés entre eux : Google Maps, EventFrog, WhatsApp, Google Drive",
                 "Un assistant IA qui répond à votre équipe ou à vos clients à partir de vos documents validés"
               ]
+            },
+            {
+              "type": "h3",
+              "text": "Par exemple, pour un restaurant"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Votre carte traduite dans les langues de vos clients, relue avant publication",
+                "Des réponses à vos avis Google préparées pour vous, publiées après votre accord",
+                "Vos factures fournisseurs triées et résumées dans un tableau"
+              ]
             }
           ]
         },
@@ -257,6 +269,10 @@
             {
               "type": "p",
               "text": "Une automatisation démarre à 990 CHF : une tâche répétitive qui se fait toute seule (devis, confirmations ou relances envoyés, e-mails triés). Un assistant IA qui répond à partir de vos documents démarre à 4 900 CHF. Les projets où l'IA agit dans votre CRM, ERP ou facturation sont chiffrés sur devis. Les frais d'utilisation de l'IA (abonnements, API) sont refacturés à prix coûtant et chiffrés dans le devis."
+            },
+            {
+              "type": "p",
+              "text": "Ensuite, le suivi démarre à 89 CHF/mois (ou 890 CHF/an) : je surveille l'automatisation et je corrige les erreurs, je l'adapte quand une API ou un modèle d'IA change, je fais les petits ajustements (jusqu'à 30 min par mois), et vous recevez un récapitulatif chaque mois. L'hébergement est inclus. Pour un assistant IA, le suivi est chiffré dans le devis. Sans suivi, chaque intervention est facturée à la tâche."
             }
           ]
         },
@@ -317,7 +333,11 @@
         },
         {
           "q": "Combien ça coûte ?",
-          "a": "Une automatisation démarre à 990 CHF, un assistant IA sur vos documents à 4 900 CHF. Le prix exact est fixé dans le devis, après un premier échange gratuit."
+          "a": "Une automatisation démarre à 990 CHF, puis le suivi à 89 CHF/mois ; un assistant IA sur vos documents démarre à 4 900 CHF. Le prix exact est fixé dans le devis, après un premier échange gratuit."
+        },
+        {
+          "q": "Et si un outil ou un modèle d'IA change ?",
+          "a": "Avec le suivi, j'adapte l'automatisation, c'est compris. Sans suivi, c'est facturé à la tâche ; un bug de mon fait reste corrigé gratuitement."
         }
       ],
       "cta": {

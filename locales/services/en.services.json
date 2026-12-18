@@ -248,6 +248,18 @@
                 "Your tools connected to each other: Google Maps, EventFrog, WhatsApp, Google Drive",
                 "An AI assistant that answers your team or your customers from your approved documents"
               ]
+            },
+            {
+              "type": "h3",
+              "text": "For example, for a restaurant"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Your menu translated into your customers' languages, reviewed before publishing",
+                "Replies to your Google reviews drafted for you, published once you approve them",
+                "Your supplier invoices sorted and summarized in a spreadsheet"
+              ]
             }
           ]
         },
@@ -257,6 +269,10 @@
             {
               "type": "p",
               "text": "An automation starts at CHF 990: a repetitive task that runs on its own (quotes, confirmations or reminders sent, emails sorted). An AI assistant that answers from your documents starts at CHF 4,900. Projects where AI acts in your CRM, ERP or invoicing are priced on quote. AI usage costs (subscriptions, APIs) are passed on at cost and itemized in the quote."
+            },
+            {
+              "type": "p",
+              "text": "After that, the care plan starts at CHF 89/month (or CHF 890/year): I monitor the automation and fix errors, adapt it when an API or an AI model changes, make small tweaks (up to 30 minutes a month), and you receive a summary every month. Hosting is included. For an AI assistant, the care plan is priced in the quote. Without a care plan, each intervention is billed per task."
             }
           ]
         },
@@ -317,7 +333,11 @@
         },
         {
           "q": "How much does it cost?",
-          "a": "An automation starts at CHF 990, an AI assistant on your documents at CHF 4,900. The exact price is set in the quote, after a free first conversation."
+          "a": "An automation starts at CHF 990, then the care plan at CHF 89/month; an AI assistant on your documents starts at CHF 4,900. The exact price is set in the quote, after a free first conversation."
+        },
+        {
+          "q": "What if a tool or an AI model changes?",
+          "a": "With the care plan, I adapt the automation: it's included. Without it, the work is billed per task; a bug from my work is still fixed at no charge."
         }
       ],
       "cta": {
