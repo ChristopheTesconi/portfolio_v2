@@ -309,6 +309,11 @@
             {
               "type": "p",
               "text": "Un fil d'actualité que l'IA collecte, trie, réécrit et traduit toute seule en français, anglais, thaï et chinois."
+            },
+            {
+              "type": "link",
+              "label": "Voir le site : sawadi.app",
+              "href": "https://sawadi.app/"
             }
           ]
         },

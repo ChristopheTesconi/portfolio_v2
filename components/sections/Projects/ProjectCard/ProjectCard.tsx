@@ -130,32 +130,30 @@ export default function ProjectCard({
             </ul>
 
             <div className={styles.links}>
-              {isInDevelopment ? (
-                <div className={styles.devBadge}>{devBadge}</div>
-              ) : (
-                <>
-                  {project.liveUrl && project.liveCTA && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.cta}
-                    >
-                      {project.liveCTA}
-                    </a>
-                  )}
+              {project.liveUrl && project.liveCTA && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.cta}
+                >
+                  {project.liveCTA}
+                </a>
+              )}
 
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.githubLink}
-                    >
-                      {project.githubCTA}
-                    </a>
-                  )}
-                </>
+              {isInDevelopment && (
+                <div className={styles.devBadge}>{devBadge}</div>
+              )}
+
+              {!isInDevelopment && project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.githubLink}
+                >
+                  {project.githubCTA}
+                </a>
               )}
             </div>
           </div>

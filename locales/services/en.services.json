@@ -309,6 +309,11 @@
             {
               "type": "p",
               "text": "A news feed that AI collects, sorts, rewrites and translates on its own into French, English, Thai and Chinese."
+            },
+            {
+              "type": "link",
+              "label": "See the website: sawadi.app",
+              "href": "https://sawadi.app/"
             }
           ]
         },
