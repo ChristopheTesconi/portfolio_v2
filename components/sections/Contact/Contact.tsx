@@ -5,6 +5,7 @@ import { useState, FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { CONTACT_LIMITS } from "@/lib/contact/validateContact";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useIsMounted } from "@/hooks/useIsMounted";
 import {
@@ -45,11 +46,6 @@ export default function Contact() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (honeypot) {
-      console.log("Spam detected");
-      return;
-    }
-
     setStatus("sending");
 
     try {
@@ -58,7 +54,8 @@ export default function Contact() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        // Le champ piège est vérifié par le serveur.
+        body: JSON.stringify({ ...formData, website: honeypot }),
       });
 
       if (response.ok) {
@@ -175,6 +172,7 @@ export default function Contact() {
                   placeholder={t.contact.form.namePlaceholder}
                   required
                   disabled={status === "sending"}
+                  maxLength={CONTACT_LIMITS.name}
                   autoComplete="name"
                 />
               </div>
@@ -192,6 +190,7 @@ export default function Contact() {
                   placeholder={t.contact.form.emailPlaceholder}
                   required
                   disabled={status === "sending"}
+                  maxLength={CONTACT_LIMITS.email}
                   autoComplete="email"
                 />
               </div>
@@ -207,6 +206,7 @@ export default function Contact() {
                   }
                   placeholder={t.contact.form.messagePlaceholder}
                   rows={6}
+                  maxLength={CONTACT_LIMITS.message}
                   required
                   disabled={status === "sending"}
                 />

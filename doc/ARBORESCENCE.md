@@ -65,6 +65,7 @@ Constats faits uniquement sur la base de `package.json`, `tsconfig.json`, `eslin
 │       └── Animations/           Composant d'animation transverse (effet machine à écrire)
 ├── hooks/                   Hooks React réutilisables (2 fichiers)
 ├── lib/                     Logique non-UI partagée (dictionnaires i18n, constantes d'animation, liens vers les projets cités)
+│   └── contact/                 Validation, limite d'envoi et contenu de l'e-mail du formulaire de contact
 ├── locales/                 Dictionnaires de traduction JSON (source de vérité du texte du site)
 │   └── projects/                Dictionnaires JSON dédiés aux données des projets du portfolio
 ├── public/                  Assets statiques servis à la racine (images, logos, manifest)
@@ -120,7 +121,7 @@ app/
 ├── sitemap.ts                        Génère /sitemap.xml (MetadataRoute.Sitemap) — URLs www construites depuis `lib/site.ts` : /fr, /en, /fr/mentions-legales, /en/legal-notice
 ├── api/
 │   └── contact/
-│       └── route.ts                  POST /api/contact — envoi d'e-mail via nodemailer/SMTP, validation minimale (champs requis), pas de rate limiting visible
+│       └── route.ts                  POST /api/contact — envoi d'e-mail via nodemailer/SMTP, validation serveur, honeypot et limite d'envoi par IP (`lib/contact/`)
 └── [locale]/
     ├── layout.tsx                    Layout racine effectif : <html lang={locale}>, Navbar + Footer, generateMetadata (canonical, hreflang, Open Graph, icônes), generateStaticParams + dynamicParams=false (seules /fr et /en existent, pages SSG), 1 graphe JSON-LD
     ├── page.tsx                      Page d'accueil (route /[locale]) — assemble les 8 sections dans l'ordre : Home, Services, Projects, About (« Pourquoi moi »), Pricing, Faq, Testimonials, Contact
@@ -144,7 +145,7 @@ Remarque factuelle : `legal-notice` et `mentions-legales` sont deux dossiers de 
 
 | Route | Méthode | Rôle |
 |---|---|---|
-| `/api/contact` | `POST` | Reçoit `{name, email, message}`, envoie un e-mail via SMTP (nodemailer), retourne `{success:true}` ou une erreur JSON. Variables d'environnement attendues : `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` (non déterminé si elles sont définies dans un `.env` — aucun fichier `.env*` trouvé dans le périmètre analysé). |
+| `/api/contact` | `POST` | Reçoit `{name, email, message, website}` (`website` = honeypot), valide, limite à 5 requêtes par IP en 10 min, envoie un e-mail via SMTP (nodemailer), retourne `{success:true}` ou une erreur JSON. Variables d'environnement attendues : `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` (non déterminé si elles sont définies dans un `.env` — aucun fichier `.env*` trouvé dans le périmètre analysé). |
 
 ### Layouts
 

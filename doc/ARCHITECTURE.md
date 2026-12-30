@@ -37,15 +37,15 @@ components/sections/Contact/Contact.tsx  ("use client")
   → useState formData { name, email, message }        état local du formulaire, pré-rempli avec un message par défaut selon currentLocale
   → useState honeypot                                   champ caché anti-spam
   → handleSubmit(e)
-      → si honeypot rempli → console.log("Spam detected") + return (aucune requête envoyée)
       → setStatus("sending")
-      → fetch("/api/contact", { method: "POST", body: JSON.stringify(formData) })
+      → fetch("/api/contact", { method: "POST", body: JSON.stringify({ ...formData, website: honeypot }) })
           → app/api/contact/route.ts   → POST(request)
-              → body = await request.json()
-              → destructuring { name, email, message }
-              → si un champ manque → NextResponse.json({error}, {status:400})
+              → lib/contact/rateLimit.ts : plus de 5 requêtes en 10 min pour une même IP → 429 + en-tête Retry-After
+              → body = await request.json() (JSON illisible → null)
+              → lib/contact/validateContact.ts : honeypot rempli, champ absent, trop long ou e-mail mal formé → 400
+              → lib/contact/contactEmail.ts : objet, texte brut et HTML, saisies échappées
               → nodemailer.createTransport({ host: SMTP_HOST, port: SMTP_PORT, secure:true, auth:{user:SMTP_USER, pass:SMTP_PASS} })
-              → transporter.sendMail({ from: "contact@christophetesconidev.com" (en dur), to: "contact@christophetesconidev.com" (en dur), replyTo: email, subject: `Nouveau message de ${name} - Portfolio`, html: gabarit HTML en dur })
+              → transporter.sendMail({ from: "contact@christophetesconidev.com" (en dur), to: "contact@christophetesconidev.com" (en dur), replyTo: email, subject: `Nouveau message de ${name} - Portfolio`, text, html })
               → succès → NextResponse.json({success:true})
               → exception → console.error("SMTP error", …) + NextResponse.json({error}, {status:500})
       → réponse reçue côté client
@@ -57,10 +57,10 @@ components/sections/Contact/Contact.tsx  ("use client")
 ```
 
 Points factuels notables :
-- Aucune validation de format d'e-mail côté client ni côté serveur au-delà de `required` HTML et d'une vérification de présence (`!name || !email || !message`) dans `route.ts`.
+- La validation fait foi côté serveur (`lib/contact/validateContact.ts`) : présence, longueur (`CONTACT_LIMITS`, réutilisé en `maxLength` dans `Contact.tsx`) et format de l'e-mail.
 - L'adresse `from`/`to` de l'e-mail est codée en dur dans `app/api/contact/route.ts`, indépendante de toute variable d'environnement.
-- Le mécanisme anti-spam (honeypot) est purement côté client : un bot qui poste directement sur `/api/contact` sans passer par le formulaire contourne totalement cette protection, puisque `route.ts` ne vérifie aucun champ honeypot.
-- Aucun rate limiting constaté dans `route.ts`.
+- Le honeypot (champ `website`) est vérifié par le serveur. Un bot qui poste directement sans ce champ passe ce filtre, mais reste soumis à la limite d'envoi.
+- La limite d'envoi est comptée en mémoire, par instance du serveur : elle repart de zéro à chaque redémarrage et n'est pas partagée entre instances.
 
 ### 1.3 Données des projets du portfolio — du JSON jusqu'au rendu
 
@@ -149,12 +149,13 @@ Type exporté : `Project` (dans `projectsData.ts`), consommé par `Projects.tsx`
 
 | Sens | Forme | Fichier |
 |---|---|---|
-| Requête (POST, JSON) | `{ name: string, email: string, message: string }` | Émis par `Contact.tsx` (`JSON.stringify(formData)`), lu par `route.ts` (`await request.json()`) |
+| Requête (POST, JSON) | `{ name: string, email: string, message: string, website: string }` (`website` = honeypot, vide) | Émis par `Contact.tsx`, lu par `route.ts` (`await request.json()`) |
 | Réponse succès | `{ success: true }`, statut 200 | `route.ts` |
-| Réponse erreur validation | `{ error: string }`, statut 400 (champ manquant) | `route.ts` |
+| Réponse erreur validation | `{ error: string }`, statut 400 (donnée absente ou invalide, honeypot rempli) | `route.ts` |
+| Réponse limite atteinte | `{ error: string }`, statut 429 + en-tête `Retry-After` | `route.ts` |
 | Réponse erreur serveur | `{ error: string }`, statut 500 (échec SMTP/exception) | `route.ts` |
 
-Aucun schéma de validation (zod, yup, etc.) constaté ; la validation est un simple `if (!name || !email || !message)`.
+Aucune librairie de validation (zod, yup, etc.) : contrôles écrits à la main dans `lib/contact/validateContact.ts`.
 
 ### 3.4 Types exportés et consommateurs
 
